@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohamed Elahmady, core founding engineer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mohamed Elahmady, core founding engineer. I design and build the whole system, from interface to agentic AI and cloud, and work closely with the people who use it.">
+<link rel="canonical" href="https://elahmady.me/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elahmady.me/">
+<meta property="og:title" content="Mohamed Elahmady, core founding engineer">
+<meta property="og:description" content="I design and build the whole system, from interface to agentic AI and cloud, and work closely with the people who use it.">
+<meta property="og:image" content="https://elahmady.me/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed Elahmady in front of a page split into a code side and a client side">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Elahmady","jobTitle":"Core Founding Engineer","url":"https://elahmady.me/","image":"https://elahmady.me/preview.jpg","sameAs":["https://www.linkedin.com/in/elahmady","https://github.com/moelahmady"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 3h13v26H3z' fill='%230e5a45'/%3E%3Cpath d='M16 3a13 13 0 0 1 0 26z' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600..800&family=Funnel+Sans:wght@400..700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#071a14);--ink:light-dark(#06231b,#eaf6f0);--line:light-dark(#b9d4c8,#2b4a3f);
+  --deep:#0e5a45;--lift:#2a8a6c;--pale:light-dark(#cdeadb,#a5d3bd);--glow:light-dark(#fbfffd,#d3ecdf);--night:#06231b;
+  --hot:#ff5a3c;--hotink:light-dark(#c8321a,#ff8a72);
+  --big:"Funnel Display","Avenir Next","Segoe UI",sans-serif;--text:"Funnel Sans","Avenir Next","Segoe UI",sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+.layer h1,.layer .h1,.num b,#contact h2{-webkit-text-size-adjust:none;text-size-adjust:none}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-family:var(--big);font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.2vw,4.7rem)}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--night);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+#seam:focus-visible{outline:0;box-shadow:none}
+#seam:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--night)}
+#seam:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--night)}
+.band{padding:clamp(64px,8vw,124px) max(5vw,20px)}
+.in{max-width:1280px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:0;border-radius:6px;font-weight:650;text-align:center;line-height:1.2;text-decoration:none;cursor:pointer;background:var(--night);color:#fff}
+.btn:hover{background:var(--hot);color:var(--night)}
+.code .btn{background:#fff;color:var(--night)}.code .btn:hover{background:var(--hot)}
+
+/* Bar */
+.bar{display:flex;align-items:center;gap:2px 28px;padding:10px max(5vw,20px);font-weight:600}
+.bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar a:first-child{margin-right:auto;font:800 22px/1 var(--big);letter-spacing:-.02em}
+
+/* Opening */
+#top{position:relative;height:clamp(640px,calc(100svh - 64px),max(640px,70vw));overflow:hidden;--s:50%;--cy:57%}
+.layer{position:absolute;inset:0;overflow:hidden}
+.layer.code{background:var(--deep);color:#fff}
+.layer.room{background:var(--pale);color:var(--night);clip-path:inset(0 0 0 var(--s))}
+.halo{position:absolute;left:50%;top:var(--cy);width:1px;height:1px;overflow:visible}
+.layer h1,.layer .h1{position:relative;padding-top:clamp(18px,3.4vh,40px);text-align:center;white-space:nowrap;font:800 clamp(2.4rem,min(8.2vw,17vh),10.4rem)/.95 var(--big);letter-spacing:-.03em}
+.col{position:absolute;top:calc(clamp(18px,3.4vh,40px) + min(8.2vw,17vh) + clamp(28px,6vh,72px));width:min(25vw,340px)}
+.col.l{left:max(5vw,20px)}.col.r{right:max(5vw,20px)}
+.col h2{font-size:clamp(1.7rem,2.5vw,2.5rem);margin-bottom:12px}
+.col p{font-size:clamp(17px,1.3vw,19px);line-height:1.45;margin-bottom:20px}
+.col .btn+ul{margin-top:clamp(20px,4vh,40px);max-width:230px}
+.col li{padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);font-weight:600;line-height:1.3}
+.col>*{transition:opacity .2s}.col.cut>*{opacity:0}
+.me{position:absolute;left:50%;bottom:0;height:min(calc(100% - clamp(18px,3.4vh,40px) - min(8.2vw,17vh) - 14px),880px,45vw);aspect-ratio:1100/1078;transform:translateX(-49%);pointer-events:none}
+.me img{display:block;width:100%;height:100%}
+#seam{position:absolute;z-index:3;inset:auto 0 22px;width:100%;height:56px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize;touch-action:pan-y;pointer-events:none}
+#seam::-webkit-slider-runnable-track{height:56px;background:none}
+#seam::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:92px;height:56px;border-radius:8px 28px 28px 8px;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 56'%3E%3Cpath d='M18 20l-8 8 8 8M74 20l8 8-8 8' fill='none' stroke='%2306231b' stroke-width='4'/%3E%3Ctext x='46' y='34' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='%2306231b'%3EDrag%3C/text%3E%3C/svg%3E") center/100%;cursor:grab}
+#seam::-moz-range-track{height:56px;background:none}
+#seam::-moz-range-thumb{pointer-events:auto;width:92px;height:56px;border:0;border-radius:8px 28px 28px 8px;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 56'%3E%3Cpath d='M18 20l-8 8 8 8M74 20l8 8-8 8' fill='none' stroke='%2306231b' stroke-width='4'/%3E%3Ctext x='46' y='34' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='%2306231b'%3EDrag%3C/text%3E%3C/svg%3E") center/100%;cursor:grab}
+
+/* What I do */
+#do .open{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px clamp(28px,6vw,96px);align-items:end}
+#do h2{font-size:clamp(2.6rem,6.6vw,6.2rem)}
+#do .open p{font-size:clamp(17px,1.35vw,20px)}
+.own{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,3vw,44px);margin-top:clamp(40px,5vw,76px)}
+.own svg{display:block;width:100%;max-width:230px;height:auto;margin-bottom:22px}
+.own h3{font-size:clamp(1.45rem,1.9vw,1.8rem);margin-bottom:10px}
+
+/* Cases: one seam, two sides */
+#work>.head{padding-top:clamp(8px,1vw,20px);padding-bottom:clamp(32px,4vw,56px)}
+#work .head p{max-width:60ch;margin-top:18px}
+.case{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:var(--night)}
+.wall{position:absolute;inset:0 50% 0 0;overflow:hidden;background:var(--d)}
+.wall.room{inset:0 0 0 50%;background:var(--p)}
+.wall .halo{top:42%;left:0}.wall.code .halo{left:100%}
+.num{position:relative;grid-column:1/-1;padding:clamp(48px,6vw,92px) 16px clamp(32px,3.4vw,52px);text-align:center;font-family:var(--big);font-weight:800;color:transparent;background:linear-gradient(90deg,#fff 50%,var(--night) 50%);-webkit-background-clip:text;background-clip:text}
+.num b{display:block;font-size:clamp(6rem,17vw,17rem);line-height:.86;letter-spacing:-.02em}
+.num span{display:block;font-size:clamp(1.15rem,1.9vw,1.75rem);letter-spacing:-.02em;line-height:1.2;margin-top:14px}
+.half{position:relative;padding:0 max(5vw,20px,50vw - 640px) clamp(44px,5vw,76px)}
+.half.code{order:1;color:#fff;padding-right:28px}.half.room{order:2;padding-left:28px}
+.half>div{max-width:430px}.half.room>div{margin-left:auto}
+.half h3{font-size:clamp(2.1rem,4.3vw,4rem)}
+.half h4{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.12}
+.half .where{font-weight:650;margin:8px 0 14px}
+.half h4+p{margin:10px 0 12px}
+.half small{font-size:15px;opacity:.88;display:block;line-height:1.4}
+
+/* Clients */
+#clients .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px clamp(32px,7vw,120px)}
+#clients .say p{margin-top:20px;max-width:46ch}
+#clients .say .btn{margin-top:26px;background:var(--ink);color:var(--bg)}
+#clients .say .btn:hover{background:var(--hot);color:var(--night)}
+#clients li{padding:24px 0;border-top:2px solid var(--ink)}
+#clients li h3{font-size:clamp(1.5rem,2.5vw,2.2rem);margin-bottom:8px}
+#clients li p{max-width:62ch}
+
+/* Record */
+#record{background:var(--night);color:#eaf6f0}
+.job{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:12px clamp(28px,6vw,96px);padding:clamp(26px,3vw,40px) 0;border-top:1px solid #3a6153}
+.job:first-of-type{margin-top:clamp(32px,4vw,56px);border-top:4px solid #fff}
+.job h3{font-size:clamp(2rem,3.6vw,3.3rem)}
+.job h3+p{margin-top:8px;color:#a9d8c3;line-height:1.4}
+.job li{padding-left:24px;position:relative;margin-bottom:9px;max-width:70ch}
+.job li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:#a8e6c8}
+.job li.c::before{border-radius:50%;background:var(--hot)}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;background:#a8e6c8}
+.key span+span::before{border-radius:50%;background:var(--hot)}
+
+/* Skills */
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);margin:clamp(32px,4vw,56px) 0 clamp(48px,6vw,88px)}
+.kit h3{font-size:1.5rem;margin-bottom:8px}
+.kit+h2{margin-bottom:clamp(24px,3vw,44px)}
+.repo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.repo a{display:block;padding:clamp(24px,3.4vw,52px);background:var(--deep);color:#fff;text-decoration:none}
+.repo a+a{background:var(--pale);color:var(--night)}
+.repo a:hover span{text-decoration-thickness:3px}
+.repo h3{font-size:clamp(1.6rem,3vw,2.7rem)}
+.repo p{margin:12px 0 18px;max-width:46ch}.repo span{font-weight:650;text-decoration:underline;text-underline-offset:.25em}
+
+/* Contact */
+#contact{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--deep) 50%,var(--pale) 50%);color:var(--night)}
+#contact .w{position:absolute;inset:0;overflow:hidden}#contact .w.code{right:50%}#contact .w.room{left:50%}
+#contact .w .halo{top:46%;left:0}#contact .w.code .halo{left:100%}
+#contact h2{position:relative;text-align:center;font-size:clamp(3.4rem,14vw,14rem);line-height:.95;letter-spacing:-.035em;color:transparent;background:linear-gradient(90deg,#fff 50%,var(--night) 50%);-webkit-background-clip:text;background-clip:text;padding:clamp(56px,8vw,120px) 0 clamp(30px,5vw,70px)}
+.two{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.two>div{padding:0 max(5vw,20px,50vw - 640px) clamp(40px,5vw,72px)}
+.two .code{color:#fff}.two .room{text-align:right}
+.two h3{font-size:clamp(1.4rem,2.6vw,2.4rem);margin-bottom:10px}
+.two p{max-width:38ch;margin-bottom:20px}.two .room p{margin-left:auto}
+.addr{position:relative;background:var(--night);color:#fff;padding:22px max(5vw,20px,50vw - 640px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.addr .m{font:800 clamp(1.25rem,2.6vw,2.1rem)/1.2 var(--big);letter-spacing:-.02em;overflow-wrap:anywhere}
+.addr button{min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:6px;background:none;font-weight:600;cursor:pointer}
+.addr button:hover{background:#fff;color:var(--night)}
+.addr .l{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 24px}.addr .l a,.addr .m{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1240px),(max-height:760px){.col .btn+ul li:nth-child(4){display:none}}
+@media(max-height:760px) and (max-width:1300px){.col .btn+ul li:nth-child(3){display:none}}
+@media(max-width:1020px){
+  .col .btn+ul li:nth-child(n){display:block}
+  #top{height:auto;display:grid;grid-template-rows:auto;--cy:clamp(210px,40vw,330px)}
+  .layer{position:relative;grid-area:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+  .layer h1,.layer .h1{grid-column:1/-1;font-size:clamp(1.6rem,8.7vw,6rem);padding-top:22px;height:calc(22px + 1.1em)}
+  .col{position:relative;top:auto;width:auto;left:auto!important;right:auto!important;margin-top:calc(min(86vw,640px)*.98 + 6px);padding:44px 16px 32px max(5vw,20px)}
+  .col.r{padding:44px max(5vw,20px) 32px 16px}
+  #seam{inset:calc(22px + clamp(1.6rem,8.7vw,6rem)*1.1 + 6px + min(86vw,640px)*.98 - 28px) 0 auto}
+  .layer .col{grid-row:2}.layer .col.l{grid-column:1}.layer .col.r{grid-column:2}
+  .layer .col{background:color-mix(in srgb,var(--night) 28%,var(--deep))}.layer.room .col{background:var(--glow)}
+  .col p{font-size:16px}
+  .col .btn+ul{max-width:none;margin-top:18px}
+  .me{bottom:auto;top:calc(22px + clamp(1.6rem,8.7vw,6rem)*1.1 + 6px);height:calc(min(86vw,640px)*.98)}
+  .own{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #do .open,#clients .in,.job,.repo{grid-template-columns:minmax(0,1fr)}
+  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case{grid-template-columns:minmax(0,1fr)}
+  .num{padding:36px 8px 30px}.num b{font-size:min(33vw,13rem)}
+  .half.room{order:1;background:var(--p);padding:30px 20px}.half.code{order:2;background:var(--d);padding:30px 20px}
+  .half>div{max-width:none}
+}
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .bar{gap:2px 14px}.bar a:first-child{font-size:clamp(17px,4.8vw,19px)}.bar a:nth-child(3),.bar a:nth-child(5){display:none}
+  .own,.kit{grid-template-columns:minmax(0,1fr)}
+  .own{gap:32px}.own>div{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:18px;align-content:start}.own svg{grid-row:1/3;margin:4px 0 0}
+  .col .btn{width:100%;padding:0 8px;text-align:center;line-height:1.15}
+  .col h2{font-size:1.5rem}
+  .two>div{padding-inline:20px 12px}.two .room{padding-inline:12px 20px}.two .btn{width:100%;padding:0 8px}.two p{font-size:16px}
+  .addr .l{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Main"><a href="#top">Mohamed Elahmady</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#record">Experience</a><a href="#contact">Contact</a></nav>
+
+<header id="top">
+  <div class="layer code">
+    <svg class="halo" aria-hidden="true"></svg>
+    <h1>Core founding engineer</h1>
+    <div class="col l">
+      <h2>In the code</h2>
+      <p>I design the system and build it end to end: interface, backend, AI and cloud.</p>
+      <a class="btn" href="#work">See what I built</a>
+      <ul><li>React, TypeScript</li><li>Python, Node.js</li><li>Agentic AI, LLMs</li><li>Azure, AWS</li></ul>
+    </div>
+    <div class="col r" data-extra><h2>What that covers</h2><ul><li>Platforms shared safely by many customers</li><li>AI that reads and checks documents</li><li>Links to ERP, payment and tax systems</li><li>Core banking services</li><li>Releases with no downtime</li></ul></div>
+  </div>
+  <div class="layer room">
+    <svg class="halo" aria-hidden="true"></svg>
+    <div class="h1" aria-hidden="true">Core founding engineer</div>
+    <div class="col r">
+      <h2>In the room</h2>
+      <p>I work with founders, finance teams and banks to settle what’s needed, then get it live.</p>
+      <a class="btn" href="mailto:mo.elahmady@gmail.com">Email me</a>
+      <ul><li>Accounts payable teams</li><li>PwC UK</li><li>Alpha Bank, Greece</li><li>Alinma Bank, Saudi Arabia</li></ul>
+    </div>
+    <div class="col l" data-extra><h2>What that covers</h2><ul><li>Working out what the business needs</li><li>Setting the technical roadmap</li><li>Leading and mentoring developers</li><li>Working inside banking and tax rules</li><li>Monitoring once it’s live</li></ul></div>
+  </div>
+  <div class="me"><img src="me.webp" width="1100" height="1078" alt="Mohamed Elahmady, in a green T-shirt, looking at the camera with a slight smile"></div>
+  <input id="seam" type="range" min="0" max="100" step="0.5" value="50" aria-label="Show more of the code side or the client side">
+</header>
+
+<main>
+<section id="do" class="band"><div class="in">
+  <div class="open">
+    <h2>I take products from nothing to live</h2>
+    <p>I’m a senior full-stack and AI engineer with more than seven years behind me, working remotely from Egypt. At a startup I’m the person who picks the foundations, builds on them and answers for how it runs. With a client I work out what the business needs, plan the work and lead the people building it.</p>
+  </div>
+  <div class="own" id="own"></div>
+</div></section>
+
+<section id="work">
+  <div class="band head"><div class="in"><h2>My work, from both sides</h2><p>What I did with the people, next to what I built for them.</p></div></div>
+  <div id="cases"></div>
+</section>
+
+<section id="clients" class="band"><div class="in">
+  <div class="say"><h2>Close to the people who use it</h2><p>Today that’s H6’s clients and their accounts payable teams. Through IBM and PwC it’s been two banks, a tax department, a health department and an online marketplace, in the UK, Greece, Saudi Arabia and the UAE.</p><a class="btn" href="#contact">Get in touch</a></div>
+  <ul>
+    <li><h3>Working side by side</h3><p>At H6 I work closely with the teams who handle the invoices, so what I build fits the way they do the job.</p></li>
+    <li><h3>Finding out what’s needed</h3><p>At PwC I worked out what the business needed from its integrations, set the technical roadmap, and delivered it across teams to what the client had asked for.</p></li>
+    <li><h3>Fitting in with what’s there</h3><p>I connected NEOM’s marketplace to its payment and logistics providers, working closely with the team building its front end.</p></li>
+    <li><h3>Making it easy for the public</h3><p>For Abu Dhabi’s Department of Health I built the services behind an assistant where people request treatment, check on a request and manage certificates, signed in with UAE Pass.</p></li>
+    <li><h3>Looking after it once it’s live</h3><p>I put monitoring on the integrations PwC’s business depends on, and improved how reliable they were.</p></li>
+  </ul>
+</div></section>
+
+<section id="record" class="band"><div class="in">
+  <h2>Experience</h2>
+  <p class="key"><span>Built</span><span>With clients and teams</span></p>
+  <div id="jobs"></div>
+</div></section>
+
+<section id="skills" class="band"><div class="in">
+  <h2>What I work with</h2>
+  <div class="kit" id="kit"></div>
+  <h2>Two tools I’ve shared on GitHub</h2>
+  <div class="repo">
+    <a href="https://github.com/moelahmady/ludicrous-speed"><h3>ludicrous-speed</h3><p>Takes a spec or a ticket, splits it into small tasks, has AI coding agents build them side by side, and opens one reviewed pull request for each.</p><span>Read the code on GitHub</span></a>
+    <a href="https://github.com/moelahmady/jev-model-router"><h3>jev-model-router</h3><p>Picks how much reasoning an AI coding agent should spend on each turn. Experimental.</p><span>Read the code on GitHub</span></a>
+  </div>
+</div></section>
+</main>
+
+<section id="contact">
+  <div class="w code"><svg class="halo" aria-hidden="true"></svg></div><div class="w room"><svg class="halo" aria-hidden="true"></svg></div>
+  <h2>Let’s talk</h2>
+  <div class="two">
+    <div class="code"><h3>You’re hiring</h3><p>Tell me about the team and what it needs to build.</p><a class="btn" href="mailto:mo.elahmady@gmail.com?subject=A%20role%20on%20our%20team">Email about a role</a></div>
+    <div class="room"><h3>You have a project</h3><p>Tell me what you want built or fixed, and who will use it.</p><a class="btn" href="mailto:mo.elahmady@gmail.com?subject=A%20project">Email about a project</a></div>
+  </div>
+  <footer class="addr"><a class="m" href="mailto:mo.elahmady@gmail.com">mo.elahmady@gmail.com</a><button id="copy" type="button">Copy address</button><div class="l"><a href="https://www.linkedin.com/in/elahmady">LinkedIn</a><a href="https://github.com/moelahmady">GitHub</a></div></footer>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- Content ---------- */
+const sq = (x, y, f = 'var(--deep)') => `<rect x="${x * 58}" y="${y * 58}" width="52" height="52" style="fill:${f}"/>`, ci = (x, y, f = 'var(--hot)') => `<circle cx="${x * 58 + 26}" cy="${y * 58 + 26}" r="26" style="fill:${f}"/>`;
+const grid = f => [0, 1, 2].flatMap(y => [0, 1, 2, 3].map(x => f(x, y))).join(''), soft = 'color-mix(in srgb,var(--lift) 24%,transparent)', TONE = ['#7fc4a2', 'var(--lift)', 'var(--deep)'];
+$('own').innerHTML = [
+  ['Pick the foundations', 'As a founding engineer I choose the tech stack, the architecture and the infrastructure, starting from zero.', grid((x, y) => sq(x, y, y === 2 ? 'var(--deep)' : soft))],
+  ['Build every layer', 'I write the React interface, the Python or Node.js backend, the agentic AI, the integrations and the cloud setup.', grid((x, y) => sq(x, y, TONE[y]))],
+  ['Hold the standard', 'Automated checks, small reviewed changes and 95%+ test coverage on core modules. At 9H Digital, releases went from hours to under 10 minutes.', grid((x, y) => x === 2 && y === 1 ? ci(x, y) : sq(x, y, 'var(--lift)'))],
+  ['Bring people along', 'I’ve led a team of four, mentored five junior engineers and turned what clients asked for into a technical plan.', grid((x, y) => (x + y) % 2 ? ci(x, y, y === 1 ? 'var(--hot)' : '#7fc4a2') : sq(x, y))],
+].map(([h, p, a]) => `<div><svg viewBox="0 0 226 168" aria-hidden="true">${a}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+$('cases').innerHTML = [
+  {d: '#3a2a6b', p: 'light-dark(#e2dafa,#bfb2e6)', n: '80%+', u: 'less manual processing', who: 'H6.ai', at: 'Startup, core founding engineer since 2025',
+    room: 'I joined at the start and set the technical direction with the founders. I work closely with clients and their accounts payable teams, the people who handle the invoices every day.',
+    sys: 'A finance product, from zero', code: 'I co-architected the platform and built its interface, backend, AI and accounting-system integrations. I kept each customer’s data apart inside the database, had the AI repeat its checks and take the majority answer, and set up releases with no downtime.', kit: 'React, TypeScript, Python, FastAPI, PostgreSQL, agentic AI, Azure'},
+  {d: '#0e5a45', p: 'light-dark(#cdeadb,#a5d3bd)', n: '30%', u: 'faster delivery', who: 'Alpha Bank', at: 'Greece, team lead with IBM, 2023 to 2024',
+    room: 'I led four developers delivering backend services for the bank, planned and shared out the work, and mentored the juniors.',
+    sys: 'Core banking services', code: 'I architected the services behind the bank’s core operations and cut the delay on real-time transactions by 15%.', kit: 'Node.js, microservices'},
+  {d: '#0d4f63', p: 'light-dark(#cfe9f0,#a4cedb)', n: '4+', o: '-.03em', u: 'types of tax return supported', who: 'PwC UK', at: 'UK Tax, senior backend engineer with PwC in Egypt, 2025',
+    room: 'I led the UK Tax department’s move off an ageing .NET system for shifts, timesheets and payments.',
+    sys: 'Tax filing straight to HMRC', code: 'I architected the platform for the new OECD global minimum tax. Returns are versioned, pass several approvals, keep an audit log and go to HMRC, the UK tax authority, automatically.', kit: 'Node.js, TypeScript, Express, TypeORM, SQL Server, HMRC OAuth 2.0'},
+  {d: '#6a2440', p: 'light-dark(#f8d9e0,#e0b3c0)', n: '40%', u: 'more customer engagement', who: 'Alinma Bank', at: 'Saudi Arabia, backend developer with IBM, 2020 to 2023',
+    room: 'The bank’s customers got help in the apps they already used: WhatsApp, Twitter and the bank’s own.',
+    sys: 'A banking assistant', code: 'I built the services behind it for transfers, account management and bill payments.', kit: 'Node.js, Express, IBM Watson, IBM Cloud'},
+  {d: '#7f2f16', p: 'light-dark(#ffdccb,#e6b59f)', n: '60%', u: 'less time to onboard partners', who: '9H Digital', at: 'Virtual reality venues, lead backend developer, 2025',
+    room: 'I built a developer kit for the partner teams creating the experiences, so they could concentrate on content.',
+    sys: 'Live control of group VR', code: 'I architected the backend that runs devices in real time for thousands of visitors a day, with alerts, emergency workflows and audit trails.', kit: 'Node.js, TypeScript'},
+].map(c => `<article class="case" style="--d:${c.d};--p:${c.p}">
+  <div class="wall code"><svg class="halo" aria-hidden="true"></svg></div><div class="wall room"><svg class="halo" aria-hidden="true"></svg></div>
+  <div class="num"><b style="text-indent:${c.o || 0}">${c.n}</b><span>${c.u}</span></div>
+  <div class="half room"><div><h3>${c.who}</h3><p class="where">${c.at}</p><p>${c.room}</p></div></div>
+  <div class="half code"><div><h4>${c.sys}</h4><p>${c.code}</p><small>${c.kit}</small></div></div>
+</article>`).join('');
+
+$('jobs').innerHTML = [
+  ['H6.ai', 'Core founding engineer', 'April 2025 to now, remote', [
+    'Co-architected a multi-tenant finance product and took it to production.',
+    'Built its React app, core backend, AI and ERP integration services end to end.',
+    'Set the engineering standards: automated quality checks, small stacked reviews and test coverage.',
+    '*Work closely with clients and their accounts payable teams.']],
+  ['PwC ETIC', 'Senior associate, backend engineer', 'February 2025 to June 2026, Egypt', [
+    '*Led a .NET to Node.js migration for PwC UK’s tax department, then architected its global minimum tax platform.',
+    'Designed scalable API architectures and put monitoring on critical business integrations.',
+    '*Directed backend integration strategy, from business needs to technical roadmap.',
+    '*Delivered cross-team projects to client and stakeholder requirements, and mentored engineers.']],
+  ['9H Digital', 'Senior backend engineer, contract', 'November 2024 to April 2025, remote', [
+    'Built platforms that handle three times as many people at once with no slowdown.',
+    'Cut deployment from hours to under 10 minutes on every backend service.',
+    '*Worked with product, design and infrastructure teams to turn business requirements into systems.']],
+  ['IBM', 'Senior backend engineer', 'June 2019 to December 2024, Egypt', [
+    '*Led a team of four developers for Alpha Bank in Greece.',
+    'Built the services behind Alinma Bank’s assistant in Saudi Arabia.',
+    'Built an internal AI platform that automated 70% of enterprise application operations.',
+    'Made NEOM’s marketplace respond 20% faster.',
+    'Cut processing time by 15% for Abu Dhabi’s Department of Health.',
+    '*Mentored five junior engineers and supported summer internship programmes.']],
+].map(([n, r, w, l]) => `<article class="job"><div><h3>${n}</h3><p>${r}<br>${w}</p></div><ul>${l.map(x => x[0] === '*' ? `<li class="c">${x.slice(1)}</li>` : `<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+$('kit').innerHTML = [
+  ['Interface', 'TypeScript, React, React Router 7, Vite, Mantine, TanStack Query, Zustand, React Hook Form, Vitest'],
+  ['Backend', 'Python, FastAPI, Node.js, Express, GraphQL, Flask, Java, Pydantic, SQLAlchemy, Alembic, TypeORM, microservices, event-driven systems, OAuth, JWT, single sign-on'],
+  ['Data', 'PostgreSQL with Row-Level Security, Neon, pgvector, MongoDB, MySQL, SQL Server, Redis, Databricks, PySpark'],
+  ['Agentic AI', 'AI agents, LLM workflows, retrieval (RAG), embeddings, model ensembles and evaluation, Azure Document Intelligence, LangChain, TensorFlow, MLflow'],
+  ['Cloud and automation', 'Azure, AWS, Docker, Kubernetes, GitHub Actions, Playwright, PyAutoGUI, OpenCV, PaddleOCR'],
+  ['Education', 'BEng in Computer Science, Menoufia University, 2012 to 2017. AWS Certified Developer Associate.'],
+].map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* ---------- Squares on the code side, circles on the client side, meeting at the seam ---------- */
+const RINGS = 9;
+document.querySelectorAll('.halo').forEach(s => {
+  const code = !!s.closest('.code'), c = s.closest('.case'), a = c ? 'var(--d)' : 'var(--deep)', b = c ? 'var(--p)' : 'var(--pale)';
+  let out = '';
+  for (let i = RINGS; i; i--) {
+    const r = i * 118, k = Math.round((RINGS - i) / RINGS * (code ? 34 : 72)), f = `color-mix(in srgb,${code ? '#7fd9b4' : '#fff'} ${k}%,${code ? a : b})`;
+    out += code ? `<rect x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" style="fill:${c ? f.replace('#7fd9b4', '#fff').replace(k + '%', Math.round(k * .5) + '%') : f}"/>` : `<circle r="${r}" style="fill:${f}"/>`;
+  }
+  s.innerHTML = out;
+});
+/* dots travel the same rings: square on one side of the seam, round on the other */
+const halos = [...document.querySelectorAll('#top .halo')];
+// the ring they follow is sized to clear the headline and the columns
+const DOTS = [[.17, 3.4], [-.11, 5.6]];
+let ring = 236;
+const place = halos.map(s => DOTS.map(() => {
+  const code = !!s.closest('.code'), e = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  for (const [k, v] of Object.entries({x: -9, y: -9, width: 18, height: 18, rx: code ? 0 : 9, fill: '#ff5a3c'})) e.setAttribute(k, v);
+  s.append(e); return {e, code};
+}));
+let seen = true, run = false;
+const dots = t => place.forEach(set => set.forEach(({e, code}, i) => {
+  const [v, p] = DOTS[i], q = p + v * t / 1000 * 2, x = Math.cos(q), y = Math.sin(q), r = ring / (code ? Math.max(Math.abs(x), Math.abs(y)) : 1);
+  e.setAttribute('transform', `translate(${(x * r).toFixed(1)} ${(y * r).toFixed(1)})`);
+}));
+const loop = t => { dots(t); if (seen && !still.matches) requestAnimationFrame(loop); else run = false; };
+const go = () => { if (!run && !still.matches && seen) { run = true; requestAnimationFrame(loop); } };
+dots(0); go(); still.addEventListener('change', go);
+const topSeen = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }); topSeen.observe($('top'));
+
+/* ---------- The seam ---------- */
+{
+  const s = $('seam'), top = $('top'); let raf = 0;
+  const set = v => {
+    // the handle stays inside the page, the seam itself runs from edge to edge
+    const w = top.clientWidth, x = 46 + v / 100 * (w - 92);
+    top.style.setProperty('--s', v <= 0 ? '0px' : v >= 100 ? '100%' : x + 'px');
+    ring = Math.max(110, Math.min(236, w / 2 - 24, w > 1020 ? w / 2 - top.querySelector('.col.l').getBoundingClientRect().right - 21 : 236, halos[0].getBoundingClientRect().top - top.querySelector('h1').getBoundingClientRect().bottom - 24));
+    // a column the seam is passing through fades out, so no half words are left showing
+    const cut = v <= 0 ? 0 : v >= 100 ? w : x;
+    top.querySelectorAll('.col').forEach(c => { const b = c.firstElementChild.getBoundingClientRect(); c.classList.toggle('cut', c.closest('.code') ? cut < b.right : cut > b.left); });
+    if (still.matches) dots(0);
+    s.setAttribute('aria-valuetext', v < 35 ? 'Client side' : v > 65 ? 'Code side' : 'Both sides');
+  };
+  const glide = (from, to, ms) => { cancelAnimationFrame(raf); const t0 = performance.now(); const f = t => { const k = Math.min((t - t0) / ms, 1), v = from + (to - from) * (1 - (1 - k) ** 4); s.value = v; set(v); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  s.addEventListener('input', () => { cancelAnimationFrame(raf); set(+s.value); });
+  // let go and it settles on code, both or clients; arrow keys step between the three
+  const rest = to => { if (still.matches) { cancelAnimationFrame(raf); s.value = to; set(to); } else glide(+s.value, to, 350); };
+  s.addEventListener('change', () => { const v = +s.value; rest(v < 35 ? 0 : v > 65 ? 100 : 50); });
+  s.addEventListener('keydown', e => {
+    const d = {ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1}[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const v = +s.value;
+    rest(d > 0 ? (v < 50 ? 50 : 100) : (v > 50 ? 50 : 0));
+  });
+  // tabbing to a link that the seam has covered brings both sides back
+  top.addEventListener('focusin', e => { if (e.target !== s && e.target.matches(':focus-visible')) { s.value = 50; set(50); } });
+  const heroSize = new ResizeObserver(() => set(+s.value)); heroSize.observe(top);
+  set(50); if (!still.matches) glide(82, 50, 1500);
+}
+
+$('copy').onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('mo.elahmady@gmail.com'); b.textContent = 'Address copied'; } catch { b.textContent = 'Select the address to copy it'; }
+  setTimeout(() => b.textContent = 'Copy address', 2500);
+};
+}
+</script>
+</body>
+</html>
