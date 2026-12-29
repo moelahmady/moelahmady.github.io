@@ -20,14 +20,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 3h13v26H3z' fill='%230e5a45'/%3E%3Cpath d='M16 3a13 13 0 0 1 0 26z' fill='%23ff5a3c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600..800&family=Funnel+Sans:wght@400..700&family=Alexandria:wght@600..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Alexandria:wght@600..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{
   color-scheme:light dark;
   --bg:light-dark(#fff,#071a14);--ink:light-dark(#06231b,#eaf6f0);--line:light-dark(#b9d4c8,#2b4a3f);
   --deep:#0e5a45;--lift:#2a8a6c;--pale:light-dark(#cdeadb,#a5d3bd);--glow:light-dark(#fbfffd,#d3ecdf);--night:#06231b;
   --hot:#ff5a3c;--hotink:light-dark(#c8321a,#ff8a72);
-  --turn:90deg;--big:"Funnel Display","Alexandria","Avenir Next","Segoe UI",sans-serif;--text:"Funnel Sans","IBM Plex Sans Arabic","Avenir Next","Segoe UI",sans-serif;
+  --turn:90deg;--big:"Space Grotesk","Alexandria","Avenir Next","Segoe UI",sans-serif;--text:"Space Grotesk","IBM Plex Sans Arabic","Avenir Next","Segoe UI",sans-serif;
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -172,6 +172,7 @@ button,input{font:inherit;color:inherit}
   .half.room{order:1;background:var(--p);padding:30px 20px}.half.code{order:2;background:var(--d);padding:30px 20px}
   .half>div{max-width:none}
 }
+@media(max-width:680px){.bar{column-gap:18px}.bar a:nth-child(3){display:none}}
 @media(max-width:560px){
   body{font-size:16.5px}
   .bar{gap:2px 14px}.bar a:first-child{font-size:clamp(17px,4.8vw,19px)}.bar a:nth-child(n+3){display:none}
