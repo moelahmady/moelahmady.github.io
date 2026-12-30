@@ -28,7 +28,7 @@
   color-scheme:light dark;
   --bg:light-dark(#fff,#071a14);--ink:light-dark(#06231b,#eaf6f0);--line:light-dark(#b9d4c8,#2b4a3f);
   --deep:#0e5a45;--lift:#2a8a6c;--pale:light-dark(#cdeadb,#a5d3bd);--glow:light-dark(#fbfffd,#d3ecdf);--night:#06231b;
-  --hot:#ff5a3c;--soft:light-dark(#eef6f1,#0d271f);--dim:light-dark(#47635a,#a5c4b7);--rad:clamp(20px,2.2vw,32px);--gut:clamp(8px,1vw,14px);--hotink:light-dark(#c8321a,#ff8a72);
+  --hot:#ff5a3c;--soft:light-dark(#eef6f1,#0d271f);--dim:light-dark(#47635a,#a5c4b7);--rad:clamp(20px,2.2vw,32px);--gut:clamp(8px,1vw,14px);--edge:max(5vw,20px,50vw - 640px);--inner:max(5vw - var(--gut),20px,50vw - 640px - var(--gut));--hotink:light-dark(#c8321a,#ff8a72);
   --turn:90deg;--big:"Space Grotesk","Beiruti","Avenir Next","Segoe UI",sans-serif;--text:"Space Grotesk","Beiruti","Avenir Next","Segoe UI",sans-serif;
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -46,7 +46,7 @@ button,input{font:inherit;color:inherit}
 #seam:focus-visible{outline:0;box-shadow:none}
 #seam:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--night)}
 #seam:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--night)}
-.band{padding:clamp(52px,6vw,92px) max(5vw,20px)}
+.band{padding:clamp(52px,6vw,92px) var(--edge)}
 .in{max-width:1280px;margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:0;border-radius:99px;font-weight:650;text-align:center;line-height:1.2;transition:background .2s,color .2s;text-decoration:none;cursor:pointer;background:var(--night);color:#fff}
 .btn:hover{background:var(--hot);color:var(--night)}
@@ -83,7 +83,8 @@ button,input{font:inherit;color:inherit}
   main~#contact{margin-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   html{scroll-padding-top:26px}
 }
-@media(max-width:374px){.bar .links a{padding:0 5px;font-size:14px}}
+@media(max-width:760px) and (max-height:700px){.layer .col p:not(.stat){order:1;margin:14px 0 0;min-height:0}.layer .col .stat{order:2}}
+@media(max-width:374px){.layer .col .btn{padding:0 4px;font-size:16px}.bar .links a{padding:0 5px;font-size:14px}}
 
 /* Opening */
 #top{position:relative;margin:var(--gut) var(--gut) 0;border-radius:var(--rad);height:clamp(620px,calc(100svh - var(--gut)*2 - 84px),max(620px,70vw));overflow:hidden;--s:50%;--cy:62%;--lh:.98;--f:clamp(2.2rem,min(5.9vw,10vh),7.6rem);--sm:max(calc(var(--f)*.34),18px);--pt:calc(clamp(6px,1.6vh,22px) + 76px);--hh:calc(var(--pt) + var(--f)*var(--lh)*2 + var(--sm)*1.8)}
@@ -98,7 +99,7 @@ button,input{font:inherit;color:inherit}
 .col{position:absolute;top:calc(var(--hh) + clamp(20px,4vh,52px));width:min(25vw,340px)}
 .col.l{inset-inline-start:max(5vw,20px)}.col.r{inset-inline-end:max(5vw,20px)}
 .col h2{font-size:clamp(1.7rem,2.5vw,2.5rem);margin-bottom:12px}
-.col p{font-size:clamp(17px,1.3vw,19px);line-height:1.45;margin-bottom:20px}
+.col p{font-size:clamp(17px,1.3vw,19px);line-height:1.45;margin-bottom:20px;min-height:2.9em}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .col .stat{margin:clamp(20px,4vh,40px) 0 0;padding-top:clamp(14px,2.4vh,22px);border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);font-weight:600;line-height:1.35}
 .stat b{display:block;font-size:clamp(2.4rem,4vw,3.8rem);line-height:1;letter-spacing:-.04em;margin-bottom:6px}
@@ -113,7 +114,7 @@ button,input{font:inherit;color:inherit}
 #seam::-moz-range-thumb{pointer-events:auto;width:92px;height:56px;border:0;border-radius:99px;box-shadow:0 0 0 1px rgb(6 35 27/.14),0 8px 24px -6px rgb(6 35 27/.55);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 56'%3E%3Cpath d='M18 20l-8 8 8 8M74 20l8 8-8 8' fill='none' stroke='%2306231b' stroke-width='4'/%3E%3Ctext x='46' y='34' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='%2306231b'%3EDrag%3C/text%3E%3C/svg%3E") center/100%;cursor:grab}
 
 /* Names */
-.names{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(22px,3.6vw,56px);padding:clamp(22px,2vw,30px) max(5vw,20px) 0;max-width:calc(1280px + 10vw);margin-inline:auto}
+.names{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(22px,3.6vw,56px);padding:clamp(22px,2vw,30px) var(--edge) 0}
 .names p{color:var(--dim);margin-inline-end:auto}
 .names li{font:700 clamp(1.1rem,1.65vw,1.5rem)/1.2 var(--big);letter-spacing:-.02em}
 .names ul{display:flex;flex-wrap:wrap;gap:10px clamp(20px,3vw,46px)}
@@ -127,11 +128,20 @@ button,input{font:inherit;color:inherit}
 .case{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-evenly;border-radius:var(--rad);overflow:hidden;color:var(--night);background:var(--p)}
 .wall{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--d),#fff 17%),var(--d) 58%)}
 .wall.room{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--p),#fff 70%),var(--p) 62%);clip-path:inset(0 0 0 var(--c))}
+.wall.code{clip-path:inset(0 calc(99.9% - var(--c)) 0 0)}[dir=rtl] .wall.code{clip-path:inset(0 0 0 calc(99.9% - var(--c)))}
 .wall .halo{top:38%}
 .num{position:relative;grid-column:1/-1;padding:clamp(36px,4.4vw,68px) 16px clamp(24px,2.6vw,40px);text-align:center;font-family:var(--big);font-weight:800;color:transparent;background:linear-gradient(var(--turn),#fff var(--c),var(--night) var(--c));-webkit-background-clip:text;background-clip:text}
 .num b{display:block;font-size:clamp(6rem,min(16vw,32vh),16rem);line-height:.86;letter-spacing:-.04em}
 .num span{display:block;font-size:clamp(1.15rem,1.9vw,1.75rem);letter-spacing:-.02em;line-height:1.2;margin-top:14px}
-.half{position:relative;padding:0 max(5vw - var(--gut),20px,50vw - 640px - var(--gut)) clamp(32px,3.6vw,56px)}
+/* how it works, in four steps: squares on the code side, circles on the client side */
+.flow{position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--inner);text-align:center;font-weight:600;font-size:clamp(16px,1.25vw,18px);line-height:1.3}
+.flow li{position:relative;padding:0 10px}
+.flow li::before{content:"";display:block;width:26px;height:26px;margin:0 auto 12px;border-radius:5px;background:#fff}
+.flow li::after{content:"";position:absolute;top:12px;inset-inline:calc(50% + 24px) calc(-50% + 24px);height:2px;background:currentColor;opacity:.55}
+.flow li:nth-child(2)::after{background:linear-gradient(var(--turn),#fff 50%,var(--night) 50%)}
+.flow li:nth-child(-n+2){color:#fff}.flow li:nth-child(n+3)::before{border-radius:50%;background:var(--night)}
+.flow li:last-child::before{background:var(--hot);box-shadow:0 0 0 7px rgb(255 90 60/.22)}.flow li:last-child::after{display:none}
+.half{position:relative;padding:0 var(--inner) clamp(32px,3.6vw,56px)}
 .half.code{order:1;color:#fff;padding-inline-end:28px}.half.room{order:2;padding-inline-start:28px}
 .half>div{max-width:440px}.half.room>div{margin-inline-start:auto}
 .half h3{font-size:clamp(2.1rem,4vw,3.7rem);letter-spacing:-.03em}
@@ -148,15 +158,16 @@ button,input{font:inherit;color:inherit}
 [dir=rtl] .tabs button::after{transform-origin:100% 0}
 .scan{position:absolute;z-index:5;inset-block:0;left:0;width:3px;background:var(--hot);box-shadow:0 0 34px 10px rgb(255 90 60/.45);opacity:0;pointer-events:none}
 @media(min-width:1021px) and (min-height:645px){
+  #work{scroll-margin-top:-20px}
   .play{height:calc(100svh + 4*42svh)}
   .stage{position:sticky;top:0;height:100svh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;align-items:center;gap:14px 20px;padding:calc(var(--gut) + 90px) 0 var(--gut)}
-  .head{padding:0 0 0 max(5vw,20px);padding-inline:max(5vw,20px) 0}.head p{display:none}
-  .stage .tabs{padding-inline:0 max(5vw,20px)}
+  .head{padding:0 0 0 max(5vw,20px);padding-inline:var(--edge) 0}.head p{display:none}
+  .stage .tabs{padding-inline:0 var(--edge)}
   #cases{position:relative;grid-column:1/-1;align-self:stretch;padding:0;margin-inline:var(--gut);border-radius:var(--rad);overflow:hidden;display:block}
   .case{position:absolute;inset:0;border-radius:0;visibility:hidden}
   .case.on,.case.was{visibility:visible}.case.on{z-index:2}
-  .num{padding:clamp(14px,4.6vh,60px) 16px clamp(10px,2vh,30px)}.num b{font-size:min(16vw,29vh,16rem)}
-  .half{padding-bottom:clamp(18px,4vh,52px)}.half>div{max-width:min(520px,38vw)}
+  .num{padding:clamp(10px,2.4vh,30px) 16px 0}.num b{font-size:min(13vw,20vh,12rem)}.num span{margin-top:8px}
+  .half{padding-bottom:clamp(8px,2vh,24px)}.half>div{max-width:min(520px,38vw)}
 }
 @media(max-width:1020px),(max-height:644px){
   .tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,20px) 14px}.tabs button{flex:none}
@@ -166,11 +177,11 @@ button,input{font:inherit;color:inherit}
 }
 
 /* Record */
-#record{background:var(--night);color:#eaf6f0;margin-inline:var(--gut);border-radius:var(--rad)}
+#record{padding-inline:var(--inner);background:var(--night);color:#eaf6f0;margin-inline:var(--gut);border-radius:var(--rad)}
 #record{box-shadow:inset 0 0 0 1px light-dark(transparent,#23463a)}
 .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(28px,6vw,96px);align-items:end}
 .open p{color:#cfe6db;font-size:clamp(17px,1.35vw,20px)}
-#jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(22px,2.4vw,40px);margin-top:clamp(28px,3vw,44px)}
+#jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(22px,2.4vw,40px);margin-top:clamp(26px,2.6vw,38px)}
 #jobs .row{position:relative;padding-top:22px;border-top:2px solid #2f5a4a}
 #jobs .row::before{content:"";position:absolute;top:-8px;inset-inline-start:0;width:14px;height:14px;border-radius:3px;background:#a8e6c8}
 #jobs .row:first-child::before{border-radius:50%;background:var(--hot)}
@@ -187,7 +198,7 @@ button,input{font:inherit;color:inherit}
   #jobs button{display:block;position:absolute;inset:0 0 auto;width:100%;height:96px;border:0;background:none;cursor:pointer}
   #jobs button::before,#jobs button::after{content:"";position:absolute;top:34px;inset-inline-end:6px;width:18px;height:2.5px;border-radius:2px;background:#a8e6c8;transition:transform .25s}
   #jobs button::after{transform:rotate(90deg)}#jobs .on button::after{transform:none}
-  #jobs ul{padding-bottom:12px}#jobs .row:not(.on) ul{display:none}
+  #jobs ul{padding-bottom:12px}#jobs .row:not(.on) li:not(:first-child){display:none}
 }
 #jobs li{color:#cfe6db;padding-inline-start:24px;position:relative;margin-bottom:9px;max-width:70ch}
 #jobs li::before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:9px;height:9px;background:#a8e6c8}
@@ -202,29 +213,34 @@ button,input{font:inherit;color:inherit}
 .kit h3{font-size:1.5rem;margin-bottom:10px}
 .kit p{color:var(--dim)}
 
+.core,.btn.all{display:none}
+@media(max-width:640px){.core{display:block;margin:14px 0 18px;font-size:1.2rem;font-weight:600;line-height:1.4}.btn.all{display:inline-flex;background:var(--soft);color:var(--ink)}.kit:not(.on)>div:not(:last-child){display:none}}
+
 /* Contact */
 #contact{position:relative;margin:0 var(--gut) var(--gut);border-radius:var(--rad);overflow:hidden;color:var(--night)}
 #contact .w{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2b8f70,#0e5a45 48%,#083e30)}
 #contact .w.room{background:radial-gradient(circle at 50% 30%,var(--glow),var(--pale) 66%);clip-path:inset(0 0 0 50%)}
+#contact .w.code{clip-path:inset(0 49.9% 0 0)}[dir=rtl] #contact .w.code{clip-path:inset(0 0 0 49.9%)}
 #contact .w .halo{top:30%}
 #contact h2{position:relative;text-align:center;font-size:clamp(3.4rem,11vw,11rem);line-height:.95;letter-spacing:-.035em;color:transparent;background:linear-gradient(var(--turn),#fff 50%,var(--night) 50%);-webkit-background-clip:text;background-clip:text;padding:clamp(48px,5.4vw,84px) 0 clamp(24px,3vw,44px)}
 .two{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.two a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px;padding:clamp(18px,2vw,30px) max(5vw - var(--gut),20px,50vw - 640px - var(--gut)) clamp(30px,3.6vw,54px);text-decoration:none}
+.two a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px;padding:clamp(18px,2vw,30px) var(--inner) clamp(30px,3.6vw,54px);text-decoration:none}
 .two .code{color:#fff;padding-inline-end:clamp(18px,3vw,44px)}.two .room{padding-inline-start:clamp(18px,3vw,44px)}
 .two h3{font-size:clamp(1.5rem,3vw,2.8rem);letter-spacing:-.03em;margin-bottom:10px}
 .two p{max-width:34ch}
 .two a:hover .btn{background:var(--hot);color:var(--night)}
-.end{position:relative;background:var(--night);color:#eaf6f0;padding:clamp(26px,3.4vw,50px) max(5vw - var(--gut),20px,50vw - 640px - var(--gut)) clamp(18px,2vw,28px)}
+.end{position:relative;background:var(--night);color:#eaf6f0;padding:clamp(26px,3.4vw,50px) var(--inner) clamp(18px,2vw,28px)}
 #name{display:block;width:100%;margin-block:0 clamp(18px,2.6vw,38px);touch-action:pan-y;cursor:crosshair}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;font-weight:600;color:#cfe6db}
 .foot p{margin-inline-end:auto;display:flex;align-items:center;gap:10px}
 .foot p::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hot)}
 .foot time{color:#fff;font-variant-numeric:tabular-nums}
 .foot :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer}.foot button.done{color:var(--hot)}
+.foot #copy{padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 2px #2a8a6c}
 @media(hover:hover){.foot :is(a,button):hover{color:var(--hot)}}
 
 @media(max-width:1020px){
-  #top{height:auto;display:grid;grid-template-rows:auto;--f:clamp(1.3rem,7.1vw,4.6rem);--pt:94px;--ph:max(190px,min(84vw,640px,100svh - var(--hh) - 330px));--cy:calc(var(--hh) + var(--ph)*.44)}
+  #top{height:auto;display:grid;grid-template-rows:auto;--f:clamp(1.3rem,7.1vw,4.6rem);--pt:94px;--ph:max(170px,min(84vw,640px,100svh - var(--hh) - 436px));--cy:calc(var(--hh) + var(--ph)*.44)}
   .layer{position:relative;grid-area:1/1;display:grid;grid-template:auto 1fr/repeat(2,minmax(0,1fr))}
   .layer h1,.layer .h1{grid-column:1/-1}
   .col{position:relative;top:auto;width:auto;inset-inline:auto!important;margin-top:calc(var(--ph) + 6px);padding-block:38px 30px;display:flex;flex-direction:column;padding-inline:max(5vw,20px) 16px}
@@ -232,15 +248,18 @@ button,input{font:inherit;color:inherit}
   #seam{inset:calc(var(--hh) + 6px + var(--ph) - 28px) 0 auto}
   .layer .col{grid-row:2}.layer .col.l{grid-column:1}.layer .col.r{grid-column:2}
   .layer .col{background:color-mix(in srgb,var(--night) 28%,var(--deep))}.layer.room .col{background:var(--glow)}
-  .col p{font-size:16px;margin:14px 0 0;order:3}.col .stat{order:2;margin-top:16px;padding-top:0;border:0}.stat b{font-size:2.1rem;margin-bottom:4px}
+  .flow{padding-bottom:22px;font-size:16px}
+  .col p{font-size:16px;line-height:1.4;margin:0 0 14px}.col .stat{margin:16px 0 0;min-height:0;padding-top:0;border:0}.stat b{font-size:2.1rem;margin-bottom:4px}
   .me{bottom:auto;top:calc(var(--hh) + 6px);height:var(--ph)}
 }
 @media(max-width:760px){
   .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:stretch}
   .wall .halo{top:110px}
-  .num{padding:36px 8px 30px}.num b{font-size:min(31vw,13rem)}
-  .half.room{order:1;background:var(--p);padding:28px 20px}.half.code{order:2;background:var(--d);padding:28px 20px}
+  .num{padding:26px 8px 18px}.num b{font-size:min(24vw,11rem)}.num span{margin-top:8px}
+  .flow{grid-template:repeat(2,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:12px 28px;padding:0 20px 22px;text-align:start;font-size:15px;line-height:1.25}
+  .flow li{padding:0;padding-inline-start:26px}.flow li::before{position:absolute;top:1px;inset-inline-start:0;width:15px;height:15px;border-radius:3px}.flow li::after{display:none}.flow li:last-child::before{box-shadow:0 0 0 4px rgb(255 90 60/.22)}
+  .half.room{order:1;background:var(--p);padding:20px}.half.code{order:2;background:var(--d);padding:20px}
   .half>div{max-width:none}
 }
 @media(max-width:560px){
@@ -248,10 +267,12 @@ button,input{font:inherit;color:inherit}
   .names ul{gap:6px 20px}
   .kit{grid-template-columns:minmax(0,1fr);gap:20px}.kit h3{font-size:1.3rem;margin-bottom:6px}.kit p{font-size:16px;line-height:1.45}
   .col .btn{width:100%;padding:0 8px;text-align:center;line-height:1.15}.col .btn.line{display:none}
-  .col h2{font-size:clamp(1.25rem,6vw,1.5rem);margin-bottom:10px}
+  .col h2{font-size:clamp(1.25rem,6vw,1.5rem);margin-bottom:8px}
+  .col p{min-height:5.6em}[dir=rtl] .col p:not(.stat){min-height:6.6em}
   .col.l[data-extra] li:nth-child(5),.col.r[data-extra] li:nth-child(5){display:none}
-  .two .btn{padding:8px 10px}
-  .foot{justify-content:space-between}.foot p{flex:1 0 100%}
+  .two .btn{padding:8px 10px;font-size:16px}
+  .tabs{flex-wrap:wrap;overflow:visible}.tabs button{padding:0 15px;font-size:15px}
+  .foot{justify-content:space-between;column-gap:12px}.foot #copy{padding:0 14px}.foot :is(a,button){font-size:16px}.foot p{flex:1 0 100%}
   .two a{grid-template-columns:minmax(0,1fr);align-content:space-between;padding-inline:20px 12px}.two .room{padding-inline:16px 16px}.two p{font-size:16px}
 }
 /* Scrolling moves things gently into place. Nothing is hidden while it waits */
@@ -297,9 +318,9 @@ button,input{font:inherit;color:inherit}
     <h1><span>Full-Stack AI and</span> <span>Forward Deployed Engineer</span> <small>Core Founding Engineer at H6.ai</small></h1>
     <div class="col l">
       <h2>In the code</h2>
-      <p>I design the system and build it end to end: interface, backend, AI and cloud.</p>
-      <div class="acts"><a class="btn" href="#work">See what I built</a></div>
-      <p class="stat"><b dir="ltr">7+</b> <span>years in engineering, working remotely from Egypt</span></p>
+      <p>I design and build the interface, backend, AI and cloud.</p>
+      <div class="acts"><a class="btn" href="#work">See my work</a></div>
+      <p class="stat"><b dir="ltr">7+</b> <span>years in engineering, remote from Egypt</span></p>
     </div>
     <div class="col r" data-extra><h2>What that covers</h2><ul><li>Platforms shared safely by many customers</li><li>AI that reads and checks documents</li><li>Links to ERP, payment and tax systems</li><li>Core banking services</li><li>Releases with no downtime</li></ul></div>
   </div>
@@ -307,8 +328,8 @@ button,input{font:inherit;color:inherit}
     <svg class="halo" aria-hidden="true"></svg>
     <div class="h1" aria-hidden="true"><span>Full-Stack AI and</span> <span>Forward Deployed Engineer</span> <small>Core Founding Engineer at H6.ai</small></div>
     <div class="col r">
-      <h2>In the room</h2>
-      <p>I work with founders, finance teams and banks to settle what’s needed, then get it live.</p>
+      <h2>With clients</h2>
+      <p>I work with founders, finance teams and banks to get it live.</p>
       <div class="acts"><a class="btn hot" href="mailto:mo.elahmady@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/elahmady"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.4"/><path d="M3 9.2h4V21H3zM9.6 9.2h3.8v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.3 2 4.3 5V21h-4v-6.3c0-1.6-.6-2.4-1.9-2.4s-2 .9-2 2.5V21h-4z"/></svg>LinkedIn</a></div>
       <p class="stat"><b dir="ltr">80%+</b> <span>less manual processing at H6.ai</span></p>
     </div>
@@ -321,17 +342,19 @@ button,input{font:inherit;color:inherit}
 <main>
 <div class="names"><p>I’ve built for</p><ul><li>H6.ai</li><li>PwC UK</li><li>Alpha Bank</li><li>Alinma Bank</li><li>NEOM</li><li>Department of Health, Abu Dhabi</li></ul></div>
 <section id="work">
-  <div class="play" id="play"><div class="stage"><div class="head"><h2>My work, from both sides</h2><p>What I did with the people, next to what I built for them.</p></div><div class="tabs" id="tabs" role="tablist" aria-label="Projects"></div><div id="cases" tabindex="-1"></div></div></div>
+  <div class="play" id="play"><div class="stage"><div class="head"><h2>My work, from both sides</h2><p>What I did with each client, and what I built for them.</p></div><div class="tabs" id="tabs" role="tablist" aria-label="Projects"></div><div id="cases" tabindex="-1"></div></div></div>
 </section>
 
 <section id="record" class="band"><div class="in">
   <div class="open"><h2>Experience</h2><p>I take products from nothing to live: I find out what the business needs, build what fits and look after it once it’s live.</p></div>
-  <div id="jobs"></div>
   <p class="key"><span>Built</span><span>With clients and teams</span></p>
+  <div id="jobs"></div>
 </div></section>
 
 <section id="skills" class="band"><div class="in">
   <h2>What I work with</h2>
+  <p class="core">Agentic AI, TypeScript, React, Python, Node.js, PostgreSQL, Azure, AWS</p>
+  <button class="btn all" id="all" type="button" aria-expanded="false" aria-controls="kit">See every tool</button>
   <div class="kit" id="kit"></div>
 </div></section>
 </main>
@@ -340,8 +363,8 @@ button,input{font:inherit;color:inherit}
   <div class="w code"><svg class="halo" aria-hidden="true"></svg></div><div class="w room"><svg class="halo" aria-hidden="true"></svg></div>
   <h2>Let’s talk</h2>
   <div class="two">
-    <a class="code" href="mailto:mo.elahmady@gmail.com?subject=A%20role%20on%20our%20team"><div><h3>You’re hiring</h3><p>Tell me about the team and what it needs to build.</p></div><span class="btn">Email about a role</span></a>
-    <a class="room" href="mailto:mo.elahmady@gmail.com?subject=A%20project"><div><h3>You have a project</h3><p>Tell me what you want built or fixed, and who will use it.</p></div><span class="btn">Email about a project</span></a>
+    <a class="code" href="mailto:mo.elahmady@gmail.com?subject=A%20role%20on%20our%20team"><div><h3>You’re hiring</h3><p>Tell me about the team and what it needs to build.</p></div><span class="btn">Discuss a role</span></a>
+    <a class="room" href="mailto:mo.elahmady@gmail.com?subject=A%20project"><div><h3>You have a project</h3><p>Tell me what you want built or fixed, and who will use it.</p></div><span class="btn">Discuss a project</span></a>
   </div>
   <footer class="end">
     <canvas id="name" aria-hidden="true"></canvas>
@@ -360,22 +383,22 @@ const AR = {
   'Full-Stack AI and': 'مهندس Full-Stack AI',
   'Forward Deployed Engineer': 'و Forward Deployed',
   'Core Founding Engineer at H6.ai': 'مهندس مؤسس في H6.ai',
-  'Core founding engineer': 'مهندس مؤسس (Core Founding Engineer)',
+  'Core founding engineer': 'مهندس مؤسس',
   'I’ve built for': 'بنيت أنظمة لـ', 'Department of Health, Abu Dhabi': 'دائرة الصحة في أبوظبي',
   'In the code': 'في الكود',
-  'I design the system and build it end to end: interface, backend, AI and cloud.': 'أصمم النظام وأبنيه من البداية إلى النهاية: Frontend و Backend و AI و Cloud.',
-  'See what I built': 'شاهد ما بنيته',
+  'I design and build the interface, backend, AI and cloud.': 'أصمم وأبني الـ Frontend والـ Backend والـ AI والـ Cloud.',
+  'See my work': 'شاهد أعمالي',
   'What that covers': 'ماذا يشمل ذلك',
   'Platforms shared safely by many customers': 'منصات Multi-tenant بعزل آمن للبيانات',
   'AI that reads and checks documents': 'ذكاء اصطناعي يقرأ المستندات ويراجعها',
   'Links to ERP, payment and tax systems': 'التكامل مع أنظمة ERP والمدفوعات والضرائب',
   'Core banking services': 'خدمات Core Banking',
   'Releases with no downtime': 'نشر دون انقطاع (Zero-downtime)',
-  'years in engineering, working remotely from Egypt': 'سنوات من الخبرة الهندسية، والعمل عن بُعد من مصر',
+  'years in engineering, remote from Egypt': 'سنوات خبرة، عن بُعد من مصر',
   'less manual processing at H6.ai': 'انخفاض في المعالجة اليدوية في H6.ai',
   'I take products from nothing to live: I find out what the business needs, build what fits and look after it once it’s live.': 'أبني المنتجات من الصفر حتى التشغيل: أفهم احتياجات العمل، وأبني الحل المناسب، وأتابعه بعد التشغيل.',
-  'In the room': 'مع العملاء',
-  'I work with founders, finance teams and banks to settle what’s needed, then get it live.': 'أعمل مع المؤسسين والفرق المالية والبنوك لتحديد المطلوب، ثم أوصله إلى التشغيل الفعلي.',
+  'With clients': 'مع العملاء',
+  'I work with founders, finance teams and banks to get it live.': 'أعمل مع المؤسسين والفرق المالية والبنوك حتى التشغيل الفعلي.',
   'Email me': 'راسلني',
   'Working out what the business needs': 'تحديد ما يحتاجه العمل',
   'Setting the technical roadmap': 'وضع خارطة الطريق التقنية',
@@ -387,12 +410,12 @@ const AR = {
   'Client side': 'جانب العملاء', 'Code side': 'جانب الكود', 'Both sides': 'الجانبان معًا',
   'I take products from nothing to live': 'أبني المنتجات من الصفر حتى التشغيل',
   'My work, from both sides': 'أعمالي من الجانبين',
-  'What I did with the people, next to what I built for them.': 'ما أنجزته مع الناس، إلى جانب ما بنيته لهم.',
+  'What I did with each client, and what I built for them.': 'ما أنجزته مع كل عميل، وما بنيته له.',
   'less manual processing': 'انخفاض في المعالجة اليدوية',
   'Startup, core founding engineer since 2025': 'شركة ناشئة، مهندس مؤسس منذ 2025',
-  'I joined at the start and set the technical direction with the founders. I work closely with clients and their accounts payable teams, the people who handle the invoices every day.': 'انضممت منذ البداية ووضعت التوجه التقني مع المؤسسين. أعمل عن قرب مع العملاء وفرق الحسابات الدائنة لديهم، وهم من يتعاملون مع الفواتير كل يوم.',
-  'A finance product, from zero': 'منتج مالي من الصفر',
-  'I co-architected the platform and built its interface, backend, AI and accounting-system integrations. I kept each customer’s data apart inside the database, had the AI repeat its checks and take the majority answer, and set up releases with no downtime.': 'شاركت في تصميم معمارية المنصة، وبنيت الـ Frontend والـ Backend والـ AI والتكامل مع الأنظمة المحاسبية. عزلت بيانات كل عميل داخل قاعدة البيانات، وجعلت الـ AI يكرر فحوصه ويعتمد نتيجة الأغلبية، وأعددت النشر دون انقطاع (Zero-downtime).',
+  'I joined at the start and set the technical direction with the founders. I work closely with the accounts payable teams who handle the invoices every day.': 'انضممت منذ البداية ووضعت التوجه التقني مع المؤسسين. أعمل عن قرب مع فرق الحسابات الدائنة التي تتعامل مع الفواتير كل يوم.',
+  'An accounts payable platform, from zero': 'منصة للحسابات الدائنة من الصفر',
+  'I co-architected the platform and built its interface, backend, AI and accounting-system integrations. Each customer’s data is kept apart inside the database, and releases go out with no downtime.': 'شاركت في تصميم معمارية المنصة، وبنيت الـ Frontend والـ Backend والـ AI والتكامل مع الأنظمة المحاسبية. بيانات كل عميل معزولة داخل قاعدة البيانات، والنشر يتم دون انقطاع (Zero-downtime).',
   'faster delivery': 'تسليم أسرع',
   'Greece, team lead with IBM, 2023 to 2024': 'اليونان، قيادة الفريق مع IBM، من 2023 إلى 2024',
   'I led four developers delivering backend services for the bank, planned and shared out the work, and mentored the juniors.': 'توليت قيادة أربعة مطورين لتسليم خدمات Backend للبنك، وتخطيط العمل وتوزيعه، وإرشاد المطورين الـ Junior.',
@@ -414,13 +437,11 @@ const AR = {
   'I architected the backend that runs devices in real time for thousands of visitors a day, with alerts, emergency workflows and audit trails.': 'صممت معمارية الـ Backend الذي يدير الأجهزة في الوقت الفعلي (Real-time) لآلاف الزوار يوميًا، مع التنبيهات وإجراءات الطوارئ وسجلات التدقيق.',
   'Built': 'ما بنيته', 'With clients and teams': 'مع العملاء والفرق',
   'April 2025 to now, remote': 'من أبريل 2025 حتى الآن، عن بُعد',
-  'Co-architected a multi-tenant finance product and took it to production.': 'المشاركة في تصميم معمارية منتج مالي Multi-tenant وإيصاله إلى الـ Production.',
-  'Built its React app, core backend, AI and ERP integration services end to end.': 'بناء تطبيق React والـ Backend الأساسي وخدمات الـ AI والتكامل مع أنظمة ERP من البداية إلى النهاية.',
+  'Chose the stack, architecture and infrastructure, and took the product to production.': 'اختيار الـ Tech stack ومعمارية النظام والبنية التحتية، وإيصال المنتج إلى الـ Production.',
   'Set the engineering standards: automated quality checks, small stacked reviews and 95%+ test coverage on core modules.': 'وضع المعايير الهندسية: فحوص جودة آلية، و Stacked PRs صغيرة، و Test Coverage يتجاوز 95% في الوحدات الأساسية.',
   'Work closely with clients and their accounts payable teams.': 'العمل عن قرب مع العملاء وفرق الحسابات الدائنة لديهم.',
   'Senior associate, backend engineer': 'Senior Associate, Backend Engineer',
   'February 2025 to June 2026, Egypt': 'من فبراير 2025 إلى يونيو 2026، مصر',
-  'Led a .NET to Node.js migration for PwC UK’s tax department, then architected its global minimum tax platform.': 'قيادة الـ Migration من \u2066.NET\u2069 إلى Node.js لقسم الضرائب في PwC UK، ثم تصميم معمارية منصة ضريبة الحد الأدنى العالمية (Pillar Two).',
   'Designed scalable API architectures and put monitoring on critical business integrations.': 'تصميم معماريات API قابلة للتوسع، وإضافة المراقبة (Monitoring) إلى التكاملات الحيوية.',
   'Directed backend integration strategy, from business needs to technical roadmap.': 'توجيه استراتيجية تكامل الـ Backend، من احتياجات العمل إلى خارطة الطريق التقنية.',
   'Delivered cross-team projects to client and stakeholder requirements, and mentored engineers.': 'تسليم مشاريع مشتركة بين الفرق وفق متطلبات العملاء وأصحاب المصلحة، وإرشاد المهندسين.',
@@ -431,12 +452,32 @@ const AR = {
   'Worked with product, design and infrastructure teams to turn business requirements into systems.': 'العمل مع فرق المنتج والتصميم والبنية التحتية لتحويل متطلبات العمل إلى أنظمة.',
   'Senior backend engineer': 'Senior Backend Engineer',
   'June 2019 to December 2024, Egypt': 'من يونيو 2019 إلى ديسمبر 2024، مصر',
-  'Led a team of four developers for Alpha Bank in Greece.': 'قيادة فريق من أربعة مطورين لصالح Alpha Bank في اليونان.',
-  'Built the services behind Alinma Bank’s assistant in Saudi Arabia.': 'بناء الخدمات التي يعمل بها مساعد Alinma Bank في السعودية.',
+  'Led four developers for Alpha Bank and mentored five junior engineers.': 'قيادة أربعة مطورين لصالح Alpha Bank، وإرشاد خمسة مهندسين Junior.',
   'Built an internal AI platform that automated 70% of enterprise application operations.': 'بناء منصة AI داخلية أتمتت 70% من عمليات تطبيقات المؤسسة.',
   'Connected NEOM’s marketplace to its payment and logistics providers, and made it respond 20% faster.': 'ربط الـ Marketplace في NEOM بمزودي الدفع والخدمات اللوجستية، وتسريع استجابته بنسبة 20%.',
-  'Built the services behind a health assistant for Abu Dhabi’s Department of Health, cutting processing time by 15%.': 'بناء الخدمات التي يعمل بها مساعد صحي لدائرة الصحة في أبوظبي، وخفض زمن المعالجة بنسبة 15%.',
-  'Mentored five junior engineers and supported summer internship programmes.': 'إرشاد خمسة مهندسين Junior ودعم برامج التدريب الصيفي.',
+  'Built a health assistant’s services for Abu Dhabi’s Department of Health, cutting processing time by 15%.': 'بناء خدمات مساعد صحي لدائرة الصحة في أبوظبي، وخفض زمن المعالجة بنسبة 15%.',
+  'An invoice arrives': 'تصل الفاتورة',
+  'AI reads and checks it': 'الـ AI يقرؤها ويراجعها',
+  'Checks repeat, the majority wins': 'تتكرر الفحوص وتُعتمد الأغلبية',
+  'It reaches the accounting system': 'تصل إلى النظام المحاسبي',
+  'Architecture for the core services': 'معمارية الخدمات الأساسية',
+  'Four developers building it': 'أربعة مطورين يبنونها',
+  'Services delivered 30% faster': 'تسليم أسرع بنسبة 30%',
+  'Transactions with 15% less delay': 'معاملات بزمن استجابة أقل 15%',
+  'Every version of a return is kept': 'حفظ كل إصدار من الإقرار',
+  'Each step goes in the audit log': 'تسجيل كل خطوة في الـ Audit log',
+  'Several approvals': 'موافقات متعددة',
+  'It goes straight to HMRC': 'إرسال مباشر إلى HMRC',
+  'The bank’s own services': 'خدمات البنك نفسه',
+  'The assistant’s backend': 'الـ Backend الخاص بالمساعد',
+  'WhatsApp, Twitter and the bank’s app': 'WhatsApp و Twitter وتطبيق البنك',
+  'Transfers, accounts and bills': 'تحويلات وحسابات وفواتير',
+  'Devices report in real time': 'الأجهزة ترسل حالتها لحظيًا',
+  'One backend runs them all': '‏Backend واحد يديرها جميعًا',
+  'Alerts and emergency workflows': 'تنبيهات وإجراءات طوارئ',
+  'Thousands of visitors a day': 'آلاف الزوار يوميًا',
+  'See every tool': 'عرض كل الأدوات',
+  'See fewer tools': 'عرض أدوات أقل',
   'What I work with': 'أدواتي التقنية',
   'Interface': 'Frontend', 'Backend': 'Backend', 'Data': 'البيانات', 'Agentic AI': 'Agentic AI', 'Cloud and automation': 'Cloud و Automation', 'Education': 'التعليم',
   'Python, FastAPI, Node.js, Express, GraphQL, Flask, Java, Pydantic, SQLAlchemy, Alembic, TypeORM, microservices, event-driven systems, OAuth, JWT, single sign-on': 'Python, FastAPI, Node.js, Express, GraphQL, Flask, Java, Pydantic, SQLAlchemy, Alembic, TypeORM, Microservices, Event-driven systems, OAuth, JWT, SSO',
@@ -444,8 +485,8 @@ const AR = {
   'AI agents, LLM workflows, retrieval (RAG), embeddings, model ensembles and evaluation, Azure Document Intelligence, LangChain, TensorFlow, MLflow': 'AI Agents, LLM workflows, RAG, Embeddings, Model ensembles, Evaluation, Azure Document Intelligence, LangChain, TensorFlow, MLflow',
   'BEng in Computer Science, Menoufia University, 2012 to 2017. AWS Certified Developer Associate.': 'بكالوريوس الهندسة في علوم الحاسب، جامعة المنوفية، من 2012 إلى 2017. وشهادة AWS Certified Developer Associate.',
   'Let’s talk': 'لنتحدث',
-  'You’re hiring': 'تبحث عن مهندس', 'Tell me about the team and what it needs to build.': 'حدثني عن الفريق وما يحتاج إلى بنائه.', 'Email about a role': 'راسلني بشأن وظيفة',
-  'You have a project': 'لديك مشروع', 'Tell me what you want built or fixed, and who will use it.': 'حدثني عما تريد بناءه أو إصلاحه، ومن سيستخدمه.', 'Email about a project': 'راسلني بشأن مشروع',
+  'You’re hiring': 'تبحث عن مهندس', 'Tell me about the team and what it needs to build.': 'حدثني عن الفريق وما يحتاج إلى بنائه.', 'Discuss a role': 'ناقش وظيفة',
+  'You have a project': 'لديك مشروع', 'Tell me what you want built or fixed, and who will use it.': 'حدثني عما تريد بناءه أو إصلاحه، ومن سيستخدمه.', 'Discuss a project': 'ناقش مشروعًا',
   'in Egypt right now': 'الآن في مصر', 'Back to top': 'إلى الأعلى',
   'Copy email': 'نسخ الإيميل', 'Email copied': 'تم النسخ',
   'mailto:mo.elahmady@gmail.com?subject=A%20role%20on%20our%20team': 'mailto:mo.elahmady@gmail.com?subject=' + encodeURIComponent('وظيفة في فريقنا'),
@@ -457,49 +498,51 @@ const t = s => lang === 'ar' && AR[s] || s;
 /* ---------- Content ---------- */
 $('cases').innerHTML = [
   {d: '#0a2b22', p: 'light-dark(#d9efe4,#b4d9c7)', n: '80%+', u: 'less manual processing', who: 'H6.ai', at: 'Startup, core founding engineer since 2025',
-    room: 'I joined at the start and set the technical direction with the founders. I work closely with clients and their accounts payable teams, the people who handle the invoices every day.',
-    sys: 'A finance product, from zero', code: 'I co-architected the platform and built its interface, backend, AI and accounting-system integrations. I kept each customer’s data apart inside the database, had the AI repeat its checks and take the majority answer, and set up releases with no downtime.', kit: 'React, TypeScript, Python, FastAPI, PostgreSQL, agentic AI, Azure'},
+    how: ['An invoice arrives', 'AI reads and checks it', 'Checks repeat, the majority wins', 'It reaches the accounting system'],
+    room: 'I joined at the start and set the technical direction with the founders. I work closely with the accounts payable teams who handle the invoices every day.',
+    sys: 'An accounts payable platform, from zero', code: 'I co-architected the platform and built its interface, backend, AI and accounting-system integrations. Each customer’s data is kept apart inside the database, and releases go out with no downtime.', kit: 'React, TypeScript, Python, FastAPI, PostgreSQL, agentic AI, Azure'},
   {d: '#13705a', p: 'light-dark(#c3ecd8,#9dd0b7)', n: '30%', u: 'faster delivery', who: 'Alpha Bank', at: 'Greece, team lead with IBM, 2023 to 2024',
+    how: ['Architecture for the core services', 'Four developers building it', 'Services delivered 30% faster', 'Transactions with 15% less delay'],
     room: 'I led four developers delivering backend services for the bank, planned and shared out the work, and mentored the juniors.',
     sys: 'Core banking services', code: 'I architected the services behind the bank’s core operations and cut the delay on real-time transactions by 15%.', kit: 'Node.js, microservices'},
   {d: '#0d4f63', p: 'light-dark(#cfe9f0,#a4cedb)', n: '4+', o: '-.08em', u: 'types of tax return supported', who: 'PwC UK', at: 'UK Tax, senior backend engineer with PwC in Egypt, 2025',
+    how: ['Every version of a return is kept', 'Each step goes in the audit log', 'Several approvals', 'It goes straight to HMRC'],
     room: 'I led the UK Tax department’s move off an ageing .NET system for shifts, timesheets and payments.',
     sys: 'Tax filing straight to HMRC', code: 'I architected the platform for the new OECD global minimum tax. Returns are versioned, pass several approvals, keep an audit log and go to HMRC, the UK tax authority, automatically.', kit: 'Node.js, TypeScript, Express, TypeORM, SQL Server, HMRC OAuth 2.0'},
   {d: '#6a2440', p: 'light-dark(#f8d9e0,#e0b3c0)', n: '40%', u: 'more customer engagement', who: 'Alinma Bank', at: 'Saudi Arabia, backend developer with IBM, 2020 to 2023',
+    how: ['The bank’s own services', 'The assistant’s backend', 'WhatsApp, Twitter and the bank’s app', 'Transfers, accounts and bills'],
     room: 'The bank’s customers got help in the apps they already used: WhatsApp, Twitter and the bank’s own.',
     sys: 'A banking assistant', code: 'I built the services behind it for transfers, account management and bill payments.', kit: 'Node.js, Express, IBM Watson, IBM Cloud'},
   {d: '#7f2f16', p: 'light-dark(#ffdccb,#e6b59f)', n: '60%', u: 'less time to onboard partners', who: '9H Digital', at: 'Virtual reality venues, led the backend, 2025',
+    how: ['Devices report in real time', 'One backend runs them all', 'Alerts and emergency workflows', 'Thousands of visitors a day'],
     room: 'I built a developer kit for the partner teams creating the experiences, so they could concentrate on content.',
     sys: 'Live control of group VR', code: 'I architected the backend that runs devices in real time for thousands of visitors a day, with alerts, emergency workflows and audit trails.', kit: 'Node.js, TypeScript'},
 ].map(c => `<article class="case" role="tabpanel" style="--d:${c.d};--p:${c.p}">
   <div class="wall code"><svg class="halo" aria-hidden="true"></svg></div><div class="wall room"><svg class="halo" aria-hidden="true"></svg></div>
   <div class="num"><b dir="ltr" style="text-indent:${c.o || 0}">${c.n}</b><span>${c.u}</span></div>
+  <ol class="flow">${c.how.map(x => `<li>${x}</li>`).join('')}</ol>
   <div class="half room"><div><h3>${c.who}</h3><p class="where">${c.at}</p><p>${c.room}</p></div></div>
   <div class="half code"><div><h4>${c.sys}</h4><p>${c.code}</p><small>${c.kit}</small></div></div>
 </article>`).join('');
 
 $('jobs').innerHTML = [
   ['H6.ai', 'Core founding engineer', 'April 2025 to now, remote', [
-    'Co-architected a multi-tenant finance product and took it to production.',
-    'Built its React app, core backend, AI and ERP integration services end to end.',
     'Set the engineering standards: automated quality checks, small stacked reviews and 95%+ test coverage on core modules.',
+    'Chose the stack, architecture and infrastructure, and took the product to production.',
     '*Work closely with clients and their accounts payable teams.']],
   ['PwC ETIC', 'Senior associate, backend engineer', 'February 2025 to June 2026, Egypt', [
-    '*Led a .NET to Node.js migration for PwC UK’s tax department, then architected its global minimum tax platform.',
-    'Designed scalable API architectures and put monitoring on critical business integrations.',
     '*Directed backend integration strategy, from business needs to technical roadmap.',
+    'Designed scalable API architectures and put monitoring on critical business integrations.',
     '*Delivered cross-team projects to client and stakeholder requirements, and mentored engineers.']],
   ['9H Digital', 'Senior backend engineer, contract', 'November 2024 to April 2025, remote', [
-    'Built platforms that handle three times as many people at once with no slowdown.',
     'Cut deployment from hours to under 10 minutes on every backend service.',
+    'Built platforms that handle three times as many people at once with no slowdown.',
     '*Worked with product, design and infrastructure teams to turn business requirements into systems.']],
   ['IBM', 'Senior backend engineer', 'June 2019 to December 2024, Egypt', [
-    '*Led a team of four developers for Alpha Bank in Greece.',
-    'Built the services behind Alinma Bank’s assistant in Saudi Arabia.',
     'Built an internal AI platform that automated 70% of enterprise application operations.',
     '*Connected NEOM’s marketplace to its payment and logistics providers, and made it respond 20% faster.',
-    'Built the services behind a health assistant for Abu Dhabi’s Department of Health, cutting processing time by 15%.',
-    '*Mentored five junior engineers and supported summer internship programmes.']],
+    'Built a health assistant’s services for Abu Dhabi’s Department of Health, cutting processing time by 15%.',
+    '*Led four developers for Alpha Bank and mentored five junior engineers.']],
 ].map(([n, r, w, l]) => `<div class="row"><h3>${n}</h3><p class="when">${r}<br>${w}</p><button type="button" aria-label="${n}"></button><ul>${l.map(x => x[0] === '*' ? `<li class="c">${x.slice(1)}</li>` : `<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 $('kit').innerHTML = [
@@ -654,8 +697,10 @@ const decode = (el, ms = 520) => {
 [...$('jobs').children].forEach((row, i) => {
   const b = row.querySelector('button'), set = on => { row.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
   row.lastElementChild.id = 'job' + i; b.setAttribute('aria-controls', 'job' + i);
-  b.onclick = () => set(!row.classList.contains('on')); set(!i);
+  b.onclick = () => set(!row.classList.contains('on')); set(false);
 });
+
+$('all').onclick = () => { const on = $('kit').classList.toggle('on'); $('all').setAttribute('aria-expanded', on); $('all').textContent = t(on ? 'See fewer tools' : 'See every tool'); };
 
 $('copy').onclick = async () => {
   const b = $('copy');
