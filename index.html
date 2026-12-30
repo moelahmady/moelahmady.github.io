@@ -117,13 +117,13 @@ button,input{font:inherit;color:inherit}
 /* Names */
 .names{padding:clamp(18px,1.7vw,26px) var(--edge) 0}
 .names h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.names ul{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:10px 18px}
+.names ul{display:grid;grid-template-columns:auto auto minmax(0,36em);justify-content:space-between;gap:10px clamp(20px,3vw,48px)}
 .names a{display:block;text-decoration:none;line-height:1.3}
-.names b{display:block;font:700 clamp(1.05rem,1.5vw,1.4rem)/1.25 var(--big);letter-spacing:-.02em;text-decoration:underline transparent;transition:text-decoration-color .2s}
+.names b{display:block;font:700 clamp(1.3rem,1.9vw,1.8rem)/1.2 var(--big);letter-spacing:-.02em;text-decoration:underline transparent;transition:text-decoration-color .2s}
 .names a:hover b{text-decoration-color:var(--hot)}
 .names span{color:var(--dim);font-size:clamp(14px,1.1vw,16px)}
-@media(max-width:1020px){.names ul{grid-template-columns:repeat(3,minmax(0,1fr))}.names{padding-top:26px}}
-@media(max-width:560px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.names b{font-size:1.1rem}.names span{font-size:15px}}
+@media(max-width:1020px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names li:last-child{grid-column:1/-1}.names{padding-top:26px}}
+@media(max-width:560px){.names ul{gap:16px 18px}.names span{font-size:15px}}
 
 /* Cases: one seam, two sides, stacked like cards */
 #work{margin-top:clamp(10px,1vw,14px)}
@@ -159,6 +159,7 @@ button,input{font:inherit;color:inherit}
 /* Wide screens: the section holds still and each step of scrolling wipes in the next project. Small screens: swipe */
 .tabs{display:flex;gap:6px;justify-content:center;padding:0 var(--gut)}
 .tabs button{position:relative;overflow:hidden;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--soft);color:var(--dim);font-weight:600;font-size:16px;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
+.tabs button span{font-weight:400}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tabs button::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--hot);transform:scaleX(var(--go,0));transform-origin:0 0}
@@ -166,7 +167,7 @@ button,input{font:inherit;color:inherit}
 .scan{position:absolute;z-index:5;inset-block:0;left:0;width:3px;background:var(--hot);box-shadow:0 0 34px 10px rgb(255 90 60/.45);opacity:0;pointer-events:none}
 @media(min-width:1021px) and (min-height:645px){
   #work{scroll-margin-top:-20px}
-  .play{height:calc(100svh + 4*42svh)}
+  .play{height:calc(100svh + 3*42svh)}
   .stage{position:sticky;top:0;height:100svh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;align-items:center;gap:14px 20px;padding:calc(var(--gut) + 90px) 0 var(--gut)}
   .head{padding:0 0 0 max(5vw,20px);padding-inline:var(--edge) 0}.head p{display:none}
   .stage .tabs{padding-inline:0 var(--edge)}
@@ -188,14 +189,13 @@ button,input{font:inherit;color:inherit}
 #record{box-shadow:inset 0 0 0 1px light-dark(transparent,#23463a)}
 .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(28px,6vw,96px);align-items:end}
 .open p{color:#cfe6db;font-size:clamp(17px,1.35vw,20px)}
-#jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(22px,2.4vw,40px);margin-top:clamp(26px,2.6vw,38px)}
+#jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(22px,2.4vw,40px);margin-top:clamp(26px,2.6vw,38px)}
 #jobs .row{position:relative;padding-top:22px;border-top:2px solid #2f5a4a}
 #jobs .row::before{content:"";position:absolute;top:-8px;inset-inline-start:0;width:14px;height:14px;border-radius:3px;background:#a8e6c8}
 #jobs h3{font-size:clamp(1.6rem,2.2vw,2.1rem);letter-spacing:-.03em}
 #jobs .when{margin:8px 0 18px;color:#a9d8c3;line-height:1.4;font-size:16px}
 #jobs ul{font-size:16px;line-height:1.5}
 #jobs button{display:none}
-@media(max-width:1100px){#jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
   .open{grid-template-columns:minmax(0,1fr)}
   #jobs{grid-template-columns:minmax(0,1fr);gap:0}
@@ -348,16 +348,13 @@ button,input{font:inherit;color:inherit}
 </header>
 
 <main>
-<div class="names"><h2>I’ve built for</h2><ul id="names">
+<div class="names"><h2>Companies I’ve worked with</h2><ul id="names">
   <li><a href="#work" data-p="0"><b>H6.ai</b> <span>Accounts payable platform</span></a></li>
-  <li><a href="#work" data-p="2"><b>PwC UK</b> <span>Tax filing to HMRC</span></a></li>
-  <li><a href="#work" data-p="1"><b>Alpha Bank</b> <span>30% faster delivery</span></a></li>
-  <li><a href="#work" data-p="3"><b>Alinma Bank</b> <span>40% more engagement</span></a></li>
-  <li><a href="#record"><b>NEOM</b> <span>20% faster marketplace</span></a></li>
-  <li><a href="#record"><b>Department of Health</b> <span>Abu Dhabi, 15% less processing time</span></a></li>
+  <li><a href="#work" data-p="1"><b>PwC ETIC</b> <span>Tax platform for PwC UK</span></a></li>
+  <li><a href="#work" data-p="2"><b>IBM</b> <span>Clients: Alpha Bank, Alinma Bank, NEOM, Abu Dhabi Department of Health</span></a></li>
 </ul></div>
 <section id="work">
-  <div class="play" id="play"><div class="stage"><div class="head"><h2>My work, from both sides</h2><p>What I did with each client, and what I built for them.</p></div><div class="tabs" id="tabs" role="tablist" aria-label="Projects"></div><div id="cases" tabindex="-1"></div></div></div>
+  <div class="play" id="play"><div class="stage"><div class="head"><h2>My work, from both sides</h2><p>What I did with clients at each company, and what I built.</p></div><div class="tabs" id="tabs" role="tablist" aria-label="Projects"></div><div id="cases" tabindex="-1"></div></div></div>
 </section>
 
 <section id="record" class="band"><div class="in">
@@ -398,7 +395,7 @@ const AR = {
   'Forward Deployed Engineer': 'و Forward Deployed',
   'Core Founding Engineer at H6.ai': 'مهندس مؤسس في H6.ai',
   'Core founding engineer': 'مهندس مؤسس',
-  'I’ve built for': 'بنيت أنظمة لـ', 'Department of Health': 'دائرة الصحة', 'Abu Dhabi, 15% less processing time': 'أبوظبي، زمن معالجة أقل بنسبة 15%', 'Accounts payable platform': 'منصة للحسابات الدائنة', 'Tax filing to HMRC': 'تقديم الإقرارات إلى HMRC', '30% faster delivery': 'تسليم أسرع بنسبة 30%', '40% more engagement': 'تفاعل أعلى بنسبة 40%', '20% faster marketplace': 'استجابة أسرع بنسبة 20%',
+  'Companies I’ve worked with': 'شركات عملت معها', 'Accounts payable platform': 'منصة للحسابات الدائنة', 'Tax platform for PwC UK': 'منصة ضريبية لـ PwC UK', 'Clients: Alpha Bank, Alinma Bank, NEOM, Abu Dhabi Department of Health': 'العملاء: Alpha Bank، Alinma Bank، NEOM، دائرة الصحة في أبوظبي',
   'In the code': 'في الكود',
   'I build AI products, from the interface to the cloud.': 'أبني منتجات AI كاملة، من الـ Frontend إلى الـ Cloud.',
   'See my work': 'شاهد أعمالي',
@@ -424,31 +421,26 @@ const AR = {
   'Client side': 'جانب العملاء', 'Code side': 'جانب الكود', 'Both sides': 'الجانبان معًا',
   'I take products from nothing to live': 'أبني المنتجات من الصفر حتى التشغيل',
   'My work, from both sides': 'أعمالي من الجانبين',
-  'What I did with each client, and what I built for them.': 'ما أنجزته مع كل عميل، وما بنيته له.',
+  'What I did with clients at each company, and what I built.': 'ما أنجزته مع العملاء في كل شركة، وما بنيته.',
   'less manual processing at H6.ai': 'انخفاض في المعالجة اليدوية في H6.ai',
   'Startup, core founding engineer since 2025': 'شركة ناشئة، مهندس مؤسس منذ 2025',
   'I joined at the start and set the technical direction with the founders. I work closely with the accounts payable teams who handle the invoices every day.': 'انضممت منذ البداية ووضعت التوجه التقني مع المؤسسين. أعمل عن قرب مع فرق الحسابات الدائنة التي تتعامل مع الفواتير كل يوم.',
   'An accounts payable platform, from zero': 'منصة للحسابات الدائنة من الصفر',
   'I co-architected the platform and built its interface, backend, AI and accounting-system integrations. I kept each customer’s data apart inside the database and set up releases with no downtime.': 'شاركت في تصميم معمارية المنصة، وبنيت الـ Frontend والـ Backend والـ AI والتكامل مع الأنظمة المحاسبية. عزلت بيانات كل عميل داخل قاعدة البيانات، وأعددت النشر دون انقطاع (Zero-downtime).',
   'faster delivery for Alpha Bank': 'تسليم أسرع لـ Alpha Bank',
-  'Greece, team lead with IBM, 2023 to 2024': 'اليونان، قيادة الفريق مع IBM، من 2023 إلى 2024',
+  'For Alpha Bank, Greece. Team lead, 2023 to 2024': 'لصالح Alpha Bank، اليونان. قيادة الفريق، من 2023 إلى 2024',
   'I led four developers delivering backend services for the bank, planned and shared out the work, and mentored the juniors.': 'توليت قيادة أربعة مطورين لتسليم خدمات Backend للبنك، وتخطيط العمل وتوزيعه، وإرشاد المطورين الـ Junior.',
   'I architected the services behind the bank’s core operations and cut the delay on real-time transactions by 15%.': 'صممت معمارية الخدمات التي تقوم عليها العمليات الأساسية للبنك، وخفضت زمن الاستجابة (Latency) للمعاملات الفورية بنسبة 15%.',
   'types of tax return for PwC UK': 'أنواع من الإقرارات الضريبية لـ PwC UK',
-  'UK Tax, senior backend engineer with PwC in Egypt, 2025': 'قسم UK Tax، بدور Senior Backend Engineer مع PwC في مصر، 2025',
+  'For PwC UK Tax. Senior backend engineer, 2025': 'لصالح قسم الضرائب في PwC UK. بدور Senior Backend Engineer، 2025',
   'I led the UK Tax department’s move off an ageing .NET system for shifts, timesheets and payments.': 'توليت قيادة نقل قسم الضرائب في المملكة المتحدة من نظام \u2066.NET\u2069 قديم لإدارة الورديات وسجلات الدوام والمدفوعات.',
   'Tax filing straight to HMRC': 'تقديم الإقرارات مباشرة إلى HMRC',
   'I architected the platform for the new OECD global minimum tax. Returns are versioned, pass several approvals, keep an audit log and go to HMRC, the UK tax authority, automatically.': 'صممت معمارية منصة ضريبة الحد الأدنى العالمية (Pillar Two) الصادرة عن OECD. لكل إقرار إصدارات محفوظة (Versioning) وموافقات متعددة وسجل تدقيق (Audit log)، ثم يُرسل آليًا إلى HMRC، هيئة الضرائب البريطانية.',
   'more engagement for Alinma Bank': 'تفاعل أعلى من عملاء Alinma Bank',
-  'Saudi Arabia, backend developer with IBM, 2020 to 2023': 'السعودية، بدور Backend Developer مع IBM، من 2020 إلى 2023',
+  'For Alinma Bank, Saudi Arabia. Backend developer, 2020 to 2023': 'لصالح Alinma Bank، السعودية. بدور Backend Developer، من 2020 إلى 2023',
   'The bank’s customers got help in the apps they already used: WhatsApp, Twitter and the bank’s own.': 'حصل عملاء البنك على المساعدة داخل التطبيقات التي يستخدمونها أصلًا: WhatsApp و Twitter وتطبيق البنك نفسه.',
   'A banking assistant': 'مساعد مصرفي',
   'I built the services behind it for transfers, account management and bill payments.': 'بنيت الخدمات التي يعمل بها للتحويلات وإدارة الحسابات ودفع الفواتير.',
-  'less time to onboard 9H’s partners': 'وقت أقل لتهيئة شركاء 9H',
-  'Virtual reality venues, led the backend, 2025': 'مراكز ترفيه VR، قيادة تطوير الـ Backend، 2025',
-  'I built a developer kit for the partner teams creating the experiences, so they could concentrate on content.': 'بنيت SDK لفرق الشركاء التي تطور التجارب، لتركز على المحتوى.',
-  'Live control of group VR': 'تحكم مباشر في تجارب VR الجماعية',
-  'I architected the backend that runs devices in real time for thousands of visitors a day, with alerts, emergency workflows and audit trails.': 'صممت معمارية الـ Backend الذي يدير الأجهزة في الوقت الفعلي (Real-time) لآلاف الزوار يوميًا، مع التنبيهات وإجراءات الطوارئ وسجلات التدقيق.',
   'Built': 'ما بنيته', 'With clients and teams': 'مع العملاء والفرق',
   'April 2025 to now, remote': 'من أبريل 2025 حتى الآن، عن بُعد',
   'Chose the stack, architecture and infrastructure, and took the product to production.': 'اختيار الـ Tech stack ومعمارية النظام والبنية التحتية، وإيصال المنتج إلى الـ Production.',
@@ -459,14 +451,9 @@ const AR = {
   'Designed scalable API architectures and put monitoring on critical business integrations.': 'تصميم معماريات API قابلة للتوسع، وإضافة المراقبة (Monitoring) إلى التكاملات الحيوية.',
   'Directed backend integration strategy, from business needs to technical roadmap.': 'توجيه استراتيجية تكامل الـ Backend، من احتياجات العمل إلى خارطة الطريق التقنية.',
   'Delivered cross-team projects to client and stakeholder requirements, and mentored engineers.': 'تسليم مشاريع مشتركة بين الفرق وفق متطلبات العملاء وأصحاب المصلحة، وإرشاد المهندسين.',
-  'Senior backend engineer, contract': 'Senior Backend Engineer، بنظام التعاقد',
-  'November 2024 to April 2025, remote': 'من نوفمبر 2024 إلى أبريل 2025، عن بُعد',
-  'Built platforms that handle three times as many people at once with no slowdown.': 'بناء منصات تستوعب ثلاثة أضعاف المستخدمين المتزامنين دون تراجع في الأداء.',
-  'Cut deployment from hours to under 10 minutes on every backend service.': 'خفض زمن الـ Deployment من ساعات إلى أقل من 10 دقائق لكل خدمات الـ Backend.',
-  'Worked with product, design and infrastructure teams to turn business requirements into systems.': 'العمل مع فرق المنتج والتصميم والبنية التحتية لتحويل متطلبات العمل إلى أنظمة.',
   'Senior backend engineer': 'Senior Backend Engineer',
   'June 2019 to December 2024, Egypt': 'من يونيو 2019 إلى ديسمبر 2024، مصر',
-  'Led four developers for Alpha Bank and mentored five junior engineers.': 'قيادة أربعة مطورين لصالح Alpha Bank، وإرشاد خمسة مهندسين Junior.',
+  'Led four developers for Alpha Bank, built Alinma Bank’s assistant services and mentored five junior engineers.': 'قيادة أربعة مطورين لصالح Alpha Bank، وبناء خدمات المساعد المصرفي لـ Alinma Bank، وإرشاد خمسة مهندسين Junior.',
   'Built an internal AI platform that automated 70% of enterprise application operations.': 'بناء منصة AI داخلية أتمتت 70% من عمليات تطبيقات المؤسسة.',
   'Connected NEOM’s marketplace to its payment and logistics providers, and made it respond 20% faster.': 'ربط الـ Marketplace في NEOM بمزودي الدفع والخدمات اللوجستية، وتسريع استجابته بنسبة 20%.',
   'Built a health assistant’s services for Abu Dhabi’s Department of Health, cutting processing time by 15%.': 'بناء خدمات مساعد صحي لدائرة الصحة في أبوظبي، وخفض زمن المعالجة بنسبة 15%.',
@@ -486,10 +473,6 @@ const AR = {
   'The assistant picks it up': 'يستلمها المساعد',
   'My services do the work': 'تنفذها الخدمات التي بنيتها',
   'The transfer or bill is done': 'يتم التحويل أو الدفع',
-  'Devices report in real time': 'الأجهزة ترسل حالتها لحظيًا',
-  'One backend runs them all': '‏Backend واحد يديرها جميعًا',
-  'Problems raise an alert': 'تنبيه فوري عند أي مشكلة',
-  'Every step is on record': 'توثيق كل خطوة',
   'See every tool': 'عرض كل الأدوات',
   'See fewer tools': 'عرض أدوات أقل',
   'Show all 3': 'عرض الكل (3)', 'Show all 4': 'عرض الكل (4)', 'Show less': 'عرض أقل',
@@ -516,23 +499,19 @@ $('cases').innerHTML = [
     how: ['An invoice arrives', 'AI reads and checks it', 'Checks repeat, the majority wins', 'It reaches the accounting system'],
     room: 'I joined at the start and set the technical direction with the founders. I work closely with the accounts payable teams who handle the invoices every day.',
     sys: 'An accounts payable platform, from zero', code: 'I co-architected the platform and built its interface, backend, AI and accounting-system integrations. I kept each customer’s data apart inside the database and set up releases with no downtime.', kit: 'React, TypeScript, Python, FastAPI, PostgreSQL, agentic AI, Azure'},
-  {d: '#13705a', p: 'light-dark(#c3ecd8,#9dd0b7)', n: '30%', u: 'faster delivery for Alpha Bank', who: 'Alpha Bank', at: 'Greece, team lead with IBM, 2023 to 2024',
-    how: ['Architecture for the core services', 'Four developers building it', 'Services delivered 30% faster', 'Transactions with 15% less delay'],
-    room: 'I led four developers delivering backend services for the bank, planned and shared out the work, and mentored the juniors.',
-    sys: 'Core banking services', code: 'I architected the services behind the bank’s core operations and cut the delay on real-time transactions by 15%.', kit: 'Node.js, microservices'},
-  {d: '#0d4f63', p: 'light-dark(#cfe9f0,#a4cedb)', n: '4+', o: '-.08em', u: 'types of tax return for PwC UK', who: 'PwC UK', at: 'UK Tax, senior backend engineer with PwC in Egypt, 2025',
+  {d: '#0d4f63', p: 'light-dark(#cfe9f0,#a4cedb)', n: '4+', o: '-.08em', u: 'types of tax return for PwC UK', who: 'PwC ETIC', at: 'For PwC UK Tax. Senior backend engineer, 2025',
     how: ['Every version of a return is kept', 'Each step goes in the audit log', 'Several approvals', 'It goes straight to HMRC'],
     room: 'I led the UK Tax department’s move off an ageing .NET system for shifts, timesheets and payments.',
     sys: 'Tax filing straight to HMRC', code: 'I architected the platform for the new OECD global minimum tax. Returns are versioned, pass several approvals, keep an audit log and go to HMRC, the UK tax authority, automatically.', kit: 'Node.js, TypeScript, Express, TypeORM, SQL Server, HMRC OAuth 2.0'},
-  {d: '#6a2440', p: 'light-dark(#f8d9e0,#e0b3c0)', n: '40%', u: 'more engagement for Alinma Bank', who: 'Alinma Bank', at: 'Saudi Arabia, backend developer with IBM, 2020 to 2023',
+  {d: '#13705a', p: 'light-dark(#c3ecd8,#9dd0b7)', n: '30%', u: 'faster delivery for Alpha Bank', who: 'IBM', job: 'Alpha Bank', at: 'For Alpha Bank, Greece. Team lead, 2023 to 2024',
+    how: ['Architecture for the core services', 'Four developers building it', 'Services delivered 30% faster', 'Transactions with 15% less delay'],
+    room: 'I led four developers delivering backend services for the bank, planned and shared out the work, and mentored the juniors.',
+    sys: 'Core banking services', code: 'I architected the services behind the bank’s core operations and cut the delay on real-time transactions by 15%.', kit: 'Node.js, microservices'},
+  {d: '#6a2440', p: 'light-dark(#f8d9e0,#e0b3c0)', n: '40%', u: 'more engagement for Alinma Bank', who: 'IBM', job: 'Alinma Bank', at: 'For Alinma Bank, Saudi Arabia. Backend developer, 2020 to 2023',
     how: ['A customer sends a message', 'The assistant picks it up', 'My services do the work', 'The transfer or bill is done'],
     room: 'The bank’s customers got help in the apps they already used: WhatsApp, Twitter and the bank’s own.',
     sys: 'A banking assistant', code: 'I built the services behind it for transfers, account management and bill payments.', kit: 'Node.js, Express, IBM Watson, IBM Cloud'},
-  {d: '#7f2f16', p: 'light-dark(#ffdccb,#e6b59f)', n: '60%', u: 'less time to onboard 9H’s partners', who: '9H Digital', at: 'Virtual reality venues, led the backend, 2025',
-    how: ['Devices report in real time', 'One backend runs them all', 'Problems raise an alert', 'Every step is on record'],
-    room: 'I built a developer kit for the partner teams creating the experiences, so they could concentrate on content.',
-    sys: 'Live control of group VR', code: 'I architected the backend that runs devices in real time for thousands of visitors a day, with alerts, emergency workflows and audit trails.', kit: 'Node.js, TypeScript'},
-].map(c => `<article class="case" role="tabpanel" style="--d:${c.d};--p:${c.p}">
+].map(c => `<article class="case" role="tabpanel" data-job="${c.job || ''}" style="--d:${c.d};--p:${c.p}">
   <div class="wall code"><svg class="halo" aria-hidden="true"></svg></div><div class="wall room"><svg class="halo" aria-hidden="true"></svg></div>
   <div class="num"><b dir="ltr" style="text-indent:${c.o || 0}">${c.n}</b><span>${c.u}</span></div>
   <ol class="flow">${c.how.map(x => `<li>${x}</li>`).join('')}</ol>
@@ -549,13 +528,9 @@ $('jobs').innerHTML = [
     '*Directed backend integration strategy, from business needs to technical roadmap.',
     'Designed scalable API architectures and put monitoring on critical business integrations.',
     '*Delivered cross-team projects to client and stakeholder requirements, and mentored engineers.']],
-  ['9H Digital', 'Senior backend engineer, contract', 'November 2024 to April 2025, remote', [
-    'Cut deployment from hours to under 10 minutes on every backend service.',
-    'Built platforms that handle three times as many people at once with no slowdown.',
-    '*Worked with product, design and infrastructure teams to turn business requirements into systems.']],
   ['IBM', 'Senior backend engineer', 'June 2019 to December 2024, Egypt', [
     'Built an internal AI platform that automated 70% of enterprise application operations.',
-    '*Led four developers for Alpha Bank and mentored five junior engineers.',
+    '*Led four developers for Alpha Bank, built Alinma Bank’s assistant services and mentored five junior engineers.',
     '*Connected NEOM’s marketplace to its payment and logistics providers, and made it respond 20% faster.',
     'Built a health assistant’s services for Abu Dhabi’s Department of Health, cutting processing time by 15%.']],
 ].map(([n, r, w, l]) => `<div class="row"><h3>${n}</h3><p class="when">${r}<br>${w}</p><button type="button">Show all ${l.length}</button><ul>${l.map(x => x[0] === '*' ? `<li class="c">${x.slice(1)}</li>` : `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -663,7 +638,7 @@ const decode = (el, ms = 520) => {
 /* ---------- Projects ---------- */
 {
   const play = $('play'), box = $('cases'), cases = [...box.children], tabs = $('tabs'), pinned = matchMedia('(min-width:1021px) and (min-height:645px)');
-  tabs.innerHTML = cases.map((c, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="case${i}">${c.querySelector('h3').textContent}</button>`).join('');
+  tabs.innerHTML = cases.map((c, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="case${i}">${c.querySelector('h3').textContent}${c.dataset.job && ` <span>${c.dataset.job}</span>`}</button>`).join('');
   const btns = [...tabs.children], scan = document.createElement('i'); scan.className = 'scan'; box.append(scan);
   cases.forEach((c, i) => { c.id = 'case' + i; c.setAttribute('aria-labelledby', 'tab' + i); });
   let at = -1, playing = [];
