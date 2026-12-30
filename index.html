@@ -242,18 +242,15 @@ button,input{font:inherit;color:inherit}
 .two i{display:grid;place-items:center;width:clamp(52px,5.6vw,80px);aspect-ratio:1;background:#fff;color:var(--night);transition:background .25s,transform .35s cubic-bezier(.2,.8,.2,1),border-radius .35s}
 .two .code i{border-radius:10px}.two .room i{border-radius:50%;background:var(--night);color:#fff}
 .two i svg{width:42%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1)}[dir=rtl] .two i svg{scale:-1 1}
-.two a:hover i{background:var(--hot);color:var(--night)}.two a:hover svg{transform:translate(3px,-3px)}
+@media(hover:hover){.two a:hover i{background:var(--hot);color:var(--night)}.two a:hover svg{transform:translate(3px,-3px)}}
 .end{position:relative;background:var(--night);color:#eaf6f0;padding:clamp(26px,3.4vw,50px) max(5vw - var(--gut),20px,50vw - 640px - var(--gut)) clamp(18px,2vw,28px)}
-#copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding:6px 0;border:0;background:none;color:inherit;text-align:start;cursor:pointer;-webkit-user-select:text;user-select:text}
-#copy b{font:700 clamp(1.45rem,4.6vw,4rem)/1.15 var(--big);letter-spacing:-.035em;overflow-wrap:anywhere;background:linear-gradient(var(--hot),var(--hot)) 0 100%/0 3px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
-#copy:hover b,#copy.done b{background-size:100% 3px}
-#copy span{color:#a9d8c3;font-weight:600}#copy.done span{color:var(--hot)}
-#name{display:block;width:100%;margin-block:clamp(18px,2.6vw,38px);touch-action:pan-y;cursor:crosshair}
+#name{display:block;width:100%;margin-block:0 clamp(18px,2.6vw,38px);touch-action:pan-y;cursor:crosshair}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;font-weight:600;color:#cfe6db}
 .foot p{margin-inline-end:auto;display:flex;align-items:center;gap:10px}
 .foot p::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hot)}
 .foot time{color:#fff;font-variant-numeric:tabular-nums}
-.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.foot a:hover{color:var(--hot)}
+.foot :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer}.foot button.done{color:var(--hot)}
+@media(hover:hover){.foot :is(a,button):hover{color:var(--hot)}}
 
 @media(max-width:1240px),(max-height:760px){.col .btn+ul li:nth-child(4){display:none}}
 @media(max-height:760px) and (max-width:1300px){.col .btn+ul li:nth-child(3){display:none}}
@@ -411,9 +408,8 @@ button,input{font:inherit;color:inherit}
     <a class="room" href="mailto:mo.elahmady@gmail.com?subject=A%20project"><div><h3>You have a project</h3><p>Tell me what you want built or fixed, and who will use it.</p></div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></i></a>
   </div>
   <footer class="end">
-    <button id="copy" type="button"><b dir="ltr">mo.elahmady@gmail.com</b> <span id="copied" role="status">Copy address</span></button>
     <canvas id="name" aria-hidden="true"></canvas>
-    <div class="foot"><p><span><time id="clock"></time> <span>in Egypt right now</span></span></p><a href="https://www.linkedin.com/in/elahmady">LinkedIn</a><a href="#top">Back to top</a></div>
+    <div class="foot"><p><span><time id="clock"></time> <span>in Egypt right now</span></span></p><button id="copy" type="button" aria-live="polite">Copy email</button><a href="https://www.linkedin.com/in/elahmady">LinkedIn</a><a href="#top">Back to top</a></div>
   </footer>
 </section>
 
@@ -542,8 +538,8 @@ const AR = {
   'Let’s talk': 'لنتحدث',
   'You’re hiring': 'تبحث عن مهندس', 'Tell me about the team and what it needs to build.': 'حدثني عن الفريق وما يحتاج إلى بنائه.', 'Email about a role': 'راسلني بشأن وظيفة',
   'You have a project': 'لديك مشروع', 'Tell me what you want built or fixed, and who will use it.': 'حدثني عما تريد بناءه أو إصلاحه، ومن سيستخدمه.', 'Email about a project': 'راسلني بشأن مشروع',
-  'in Egypt right now': 'الآن في مصر', 'Back to top': 'العودة إلى الأعلى',
-  'Copy address': 'نسخ العنوان', 'Address copied': 'تم نسخ العنوان', 'Select the address to copy it': 'حدد العنوان لنسخه',
+  'in Egypt right now': 'الآن في مصر', 'Back to top': 'إلى الأعلى',
+  'Copy email': 'نسخ الإيميل', 'Email copied': 'تم النسخ',
   'mailto:mo.elahmady@gmail.com?subject=A%20role%20on%20our%20team': 'mailto:mo.elahmady@gmail.com?subject=' + encodeURIComponent('وظيفة في فريقنا'),
   'mailto:mo.elahmady@gmail.com?subject=A%20project': 'mailto:mo.elahmady@gmail.com?subject=' + encodeURIComponent('مشروع'),
 };
@@ -796,9 +792,10 @@ const decode = (el, ms = 520) => {
 });
 
 $('copy').onclick = async () => {
-  const b = $('copy'), say = $('copied');
-  try { await navigator.clipboard.writeText('mo.elahmady@gmail.com'); say.textContent = t('Address copied'); b.classList.add('done'); } catch { say.textContent = t('Select the address to copy it'); }
-  setTimeout(() => { say.textContent = t('Copy address'); b.classList.remove('done'); }, 2500);
+  const b = $('copy');
+  // the address itself only appears if the browser won't let the page copy it
+  try { await navigator.clipboard.writeText('mo.elahmady@gmail.com'); b.textContent = t('Email copied'); b.classList.add('done'); } catch { b.textContent = 'mo.elahmady@gmail.com'; return; }
+  setTimeout(() => { b.textContent = t('Copy email'); b.classList.remove('done'); }, 2500);
 };
 
 /* ---------- The time where I am ---------- */
